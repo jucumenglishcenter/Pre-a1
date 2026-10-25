@@ -295,13 +295,33 @@ async function postAttempt(row,ms){
     return true;
   }catch(e){ clearTimeout(to); throw e; }
 }
+/* 📥 PANEL-UNICO-V1 (24-oct-2026) · la nota entra a la BANDEJA de este equipo ANTES de enviarse y
+ * sale solo cuando la nube la confirma. Si la pestaña se cierra, se corta el internet o el alumno
+ * pasa a la Parte 2 al instante, la reenvía cualquier examen que se abra en este equipo. Mientras
+ * la página siga abierta se reintenta sola, y el alumno VE si su nota ya llegó. */
+function outboxPut(row){ var a=outboxRead().filter(function(x){return x&&x.id!==row.id;}); a.push(row); outboxWrite(a); }
+function outboxDrop(id){ outboxWrite(outboxRead().filter(function(x){return x&&x.id!==id;})); }
+var SAVE_STATE='';
+function paintSave(st){
+  SAVE_STATE=st; var el=document.getElementById('saveStat'); if(!el) return;
+  var es=lang==='es', base='border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13px;font-weight:700;line-height:1.55;text-align:left;';
+  if(st==='sending'){ el.innerHTML='<div style="'+base+'background:#F1F0EA;color:#555">⏳ '+(es?'Guardando tu nota…':'Saving your grade…')+'</div>'; return; }
+  if(st==='ok'){ el.innerHTML='<div style="'+base+'background:#E8F5E9;border:1.5px solid #A5D6A7;color:#2E5B22">✅ '+(es?'<b>Tu nota quedó registrada.</b> Tu profesora ya la puede ver.':'<b>Your grade was saved.</b> Your teacher can see it.')+'</div>'; return; }
+  if(st==='wait'){ el.innerHTML='<div style="'+base+'background:#FFF3E0;border:1.5px solid #FFB74D;color:#8A5100">📶 '+(es?'Tu nota se calculó bien, pero <b>aún no llega a la nube</b> (conexión). Está guardada en este equipo y la seguimos enviando sola. Si cierras, vuelve a abrir el examen <b>en este mismo equipo</b>.':'Your grade was calculated, but it <b>has not reached the cloud yet</b>. It is saved on this device and we keep sending it. If you close, reopen the exam <b>on this same device</b>.')+'<div style="margin-top:8px"><button onclick="retryNow()" style="border:1.5px solid #FFB74D;background:#fff;color:#8A5100;border-radius:10px;padding:6px 12px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit">↻ '+(es?'Reintentar ahora':'Retry now')+'</button></div></div>'; return; }
+  el.innerHTML='';
+}
+var _retryT=null;
+function retryLoop(row,n){ n=n||0; clearTimeout(_retryT); if(n>40) return; _retryT=setTimeout(async function(){ try{ await postAttempt(row,15000); outboxDrop(row.id); paintSave('ok'); }catch(e){ retryLoop(row,n+1); } }, n<3?8000:20000); }
+async function retryNow(){ var r=outboxRead().filter(function(x){return x&&x.user_id===UID&&x.activity_id===ACT;}).pop(); if(!r){ paintSave('ok'); return; } paintSave('sending'); try{ await postAttempt(r,15000); outboxDrop(r.id); paintSave('ok'); }catch(e){ paintSave('wait'); } }
+window.addEventListener('online',function(){ try{ outboxFlush().then(function(){ if(SAVE_STATE==='wait'&&!outboxRead().some(function(x){return x&&x.user_id===UID&&x.activity_id===ACT;})) paintSave('ok'); }); }catch(e){} });
 async function cloudSaveAttempt(row){
   if(!UID) return false;
+  outboxPut(row);
   var esperas=[0,2500,6000];
   for(var i=0;i<esperas.length;i++){
     if(esperas[i]) await new Promise(function(r){setTimeout(r,esperas[i]);});
-    try{ await postAttempt(row); return true; }
-    catch(e){ if(i===esperas.length-1){ var a=outboxRead(); a.push(row); outboxWrite(a); try{console.warn('examen: la nota no se pudo enviar, queda en la bandeja de este equipo',e);}catch(e3){} return false; } }
+    try{ await postAttempt(row); outboxDrop(row.id); return true; }
+    catch(e){ if(i===esperas.length-1){ try{console.warn('examen: la nota no se pudo enviar, queda en la bandeja de este equipo',e);}catch(e3){} return false; } }
   }
   return false;
 }
@@ -752,12 +772,12 @@ async function submitExam(timedOut){
     attempt_no:(myAttempts.length||0)+1,score:A.score,correct:A.correct,total:A.total,duration_sec:A.duration,
     timed_out:!!timedOut,sections:Object.assign({_bv:BANKV},secs),answers:A.answers,ready:A.score>=passMark(VARIANT),created_at:new Date().toISOString()};
   myAttempts.push(row);saveLocalAttempt(row);clearProg();
-  cloudSaveAttempt(row).then(function(ok){ if(ok) return; try{ var R2=document.getElementById('results'); if(!R2) return; var d=document.createElement('div'); d.style.cssText='background:#FFF3E0;border:1.5px solid #FFB74D;border-radius:12px;padding:11px 14px;margin:0 0 12px;font-size:13px;font-weight:700;color:#8A5100;line-height:1.55;text-align:left'; d.innerHTML=(lang==='es'?'📶 Tu nota se calculó bien, pero <b>aún no se pudo enviar</b> (conexión). Quedó guardada en este equipo y se enviará sola cuando vuelvas a abrir el examen con internet. Avisa a tu profesora.':'📶 Your grade was calculated, but it <b>could not be sent yet</b>. It is saved on this device and will be sent when you reopen the exam online. Tell your teacher.'); R2.insertBefore(d,R2.firstChild); }catch(e){} });
+  paintSave(UID?'sending':''); cloudSaveAttempt(row).then(function(ok){ paintSave(ok?'ok':(UID?'wait':'')); if(!ok&&UID) retryLoop(row); });
   try{window.dispatchEvent(new CustomEvent('jucum:done',{detail:{score:A.score,pass:passMark(VARIANT),type:'exam',mat:'PreA1_M6_Examen_'+VARIANT,topic:'examen-m6'}}));}catch(e){}
   hideAll();
   const R=document.getElementById('results');R.style.display='block';R.classList.add('show');
   const passed=A.score>=passMark(VARIANT);
-  R.innerHTML=`<div class="verdict ${passed?'hi':''}"><div class="em">${passed?'🎉':'🌱'}</div><div class="score">${A.score}<small>/100</small></div><h2>${passed?t.pass:t.fail}</h2><p>${passed?t.passS:t.failS}</p></div>
+  R.innerHTML=`<div id="saveStat"></div><div class="verdict ${passed?'hi':''}"><div class="em">${passed?'🎉':'🌱'}</div><div class="score">${A.score}<small>/100</small></div><h2>${passed?t.pass:t.fail}</h2><p>${passed?t.passS:t.failS}</p></div>
     ${timedOut?`<div class="timeoutbar" style="display:block">${t.timeout}</div>`:''}
     <div class="strip"><div class="stat"><b>${A.correct}/${A.total}</b><span>${t.hits}</span></div><div class="stat"><b>${fmt(A.duration)}</b><span>${t.time}</span></div><div class="stat"><b>${A.score}</b><span>${t.score}</span></div><div class="stat"><b>${passMark(VARIANT)}</b><span>${t.needed}</span></div></div>
     <div class="rblock"><h3>${t.breakT}</h3><p class="sub">${t.breakS}</p>${PORDER.map(p=>{const a=A.agg[p];if(!a.t)return'';const pc=Math.round(a.h/a.t*100);const col=pc>=75?'#2E7D32':pc>=50?'#F9A825':'#C62828';
@@ -766,6 +786,7 @@ async function submitExam(timedOut){
     <div class="neuro"><span class="nem">🧠</span><div>${t.neuroEnd}</div></div>
     <button class="rev-toggle" onclick="toggleRev('rev',this)">${t.revShow}</button><div class="review" id="rev">${buildReview(A.answers,QS,'s')}</div>
     <div class="rbtns"><button class="rbtn" onclick="goBack()">${t.backPlat}</button></div>`;
+  paintSave(SAVE_STATE);
   window.scrollTo({top:0});
 }
 

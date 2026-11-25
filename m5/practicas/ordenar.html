@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordena la oración · Nature, Food &amp; Animals · JUCUM English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 🧩 ORDENA LA ORACIÓN · Pre-A1 M5 Nature, Food & Animals (Past Simple regular -ed · was/were) · 15 oraciones de las stories y diálogos (2·2·5·6). Formato en m1/practicas/ordenar.html. */
+window.ORD={title:'🧩 Ordena la oración',sub:'Pre-A1 · M5 · Nature, Food & Animals',reportId:'PREA1_M5_ordenar',pass:75,
+intro:{f:['S','V','O','T'],parts:[['S','quién lo hizo.'],['V','la acción en <b>pasado</b>: open → opened. O was / were (era, estaba).'],['O','qué cosa.'],['T','cuándo pasó: yesterday, last week. Va al final o al inicio.']],why:'El orden no cambia en pasado: quién + qué hizo + qué cosa. Lo que cambia es el <b>verbo</b>: lleva -ed, o is / are se vuelven was / were.'},
+NEW:{5:{h:'🆕 No en pasado: was not / were not',f:['S','V','N','C'],p:'Como en presente: <b>not</b> va después de was / were. Coco <b>was not</b> hungry (no tenía hambre).',ex:'Coco was not hungry.'},
+7:{h:'🆕 Preguntas con was / were',f:['V','S','C'],p:'Como con are: para preguntar, <b>was / were</b> salta delante del sujeto. You were ill → <b>Were you</b> ill?',ex:'Were you ill?'}},
+D:[
+{es:'Papá abrió una caja pequeña.',b:[['Dad','S','papá'],['opened','V','abrió'],['a small box','O','una caja pequeña']],tr:{open:['V','Pasó <b>antes</b> → open<b>ed</b>.']},om:'Dad + opened + a small box.',br:'abr<b>ió</b> → open<b>ed</b>.',
+ why:[['ed-pasado','¿Por qué «opened»?','Para algo que ya pasó, en inglés se agrega <b>-ed</b> al verbo: open → opened. Es como la terminación -ó / -aron en español: dice «ya pasó».'],['ed-todos','¿Por qué no lleva -s si es papá?','La -s era solo del presente. En pasado el verbo es <b>igual para todos</b>: I opened, he opened, they opened.'],['adj-delante','¿Por qué «a small box»?','La palabra que describe (small) va delante de la cosa.']]},
+{es:'Coco era muy pequeño.',b:[['Coco','S','Coco'],['was','V','era'],['very small','C','muy pequeño']],tr:{were:['V','Coco es <b>uno</b> → was. were es para varios o para you.']},om:'Coco + was + very small.',br:'era → <b>was</b>.',
+ why:[['was-were','¿Por qué «was»?','<b>is</b> en pasado es <b>was</b>; <b>are</b> en pasado es <b>were</b>. Coco es uno → was.'],['era-estaba','¿«was» es «era» o «estaba»?','Las dos: igual que is es «es» y «está», <b>was</b> es «era» y «estaba».']]},
+{es:'Ayer caminamos al parque.',b:[['yesterday','T','ayer'],['we','S','nosotros'],['walked','V','caminamos'],['to the park','L','al parque']],tr:{walk:['V','Pasó <b>ayer</b> → walk<b>ed</b>.']},alt:[[1,2,3,0]],om:'Yesterday + we + walked + to the park.',br:'caminamos (ayer) → walk<b>ed</b>: en español «caminamos» sirve para hoy y ayer; en inglés no.',
+ why:[['yesterday-pos','¿Dónde va «yesterday»?','Cuándo es información extra: va al <b>inicio</b> o al <b>final</b>. Nunca entre we y walked.'],['to-hacia','¿Por qué «to the park»?','<b>to</b> indica hacia dónde vas: to the park, to school.']]},
+{es:'Sus orejas eran suaves.',b:[['his ears','S','sus orejas'],['were','V','eran'],['soft','C','suaves']],tr:{was:['V','His ears son <b>dos</b> → were.']},om:'His ears + were + soft.',br:'eran → <b>were</b>.',
+ why:[['was-were','¿Por qué «were»?','Las orejas son varias → <b>were</b> (el pasado de are).'],['his-de-el','¿Por qué «his»?','Las orejas son de Coco (macho) → his.']]},
+{es:'El agua estaba muy fría.',b:[['the water','S','el agua'],['was','V','estaba'],['very cold','C','muy fría']],tr:{were:['V','El agua es <b>una sola</b> cosa → was.']},om:'The water + was + very cold.',br:'muy fría → very cold.',
+ why:[['agua-singular','¿Por qué «was» con water?','El agua no se cuenta (no dices «dos aguas»), así que va como <b>una sola</b> cosa → was.']]},
+{es:'Coco no tenía hambre.',b:[['Coco','S','Coco'],['was','V','estaba'],['not','N','no'],['hungry','C','con hambre']],tr:{had:['V','En inglés el hambre no se «tiene»: se <b>está</b> con hambre → was hungry.']},om:'Coco + was + not + hungry.',br:'no tenía hambre → was not <b>hungry</b> («no estaba hambriento»).',
+ why:[['hungry','¿Por qué «was hungry» y no «had»?','En español «tener hambre». En inglés <b>hungry</b> dice cómo estás, como tired o happy → was hungry (estaba hambriento). Igual que la edad en el M1: se «es», no se «tiene».'],['not-was','¿Dónde va «not»?','Como en presente: después de was → was not.']]},
+{es:'Mamá cambió su comida.',b:[['Mom','S','mamá'],['changed','V','cambió'],['his food','O','su comida']],tr:{changeed:['V','change ya termina en <b>e</b>: solo se agrega -d → changed.']},om:'Mom + changed + his food.',br:'cambi<b>ó</b> → chang<b>ed</b>.',
+ why:[['ed-e','¿Por qué «changed» con una sola e?','Si el verbo ya termina en <b>e</b>, solo se agrega <b>-d</b>: change → changed, like → liked. No se escriben dos e.'],['his-de-el','¿Por qué «his food»?','La comida es de Coco (él) → his.']]},
+{es:'¿Estuviste enfermo?',q:1,b:[['were','V','estuviste'],['you','S','tú'],['ill','C','enfermo']],tr:{was:['V','Con <b>you</b> siempre va <b>were</b>.']},om:'Were + you + ill?',br:'¿Estuviste enfermo? → <b>Were you</b> ill?',
+ why:[['were-you','¿Por qué «were» con you?','<b>you</b> siempre usa la forma de are; en pasado: <b>were</b>. Aunque sea una sola persona.'],['preg-was','¿Por qué «were» va primero?','Como con are: para preguntar, el verbo salta delante del sujeto.']]},
+{es:'La abuela nos visitó más tarde.',b:[['Abuela','S','la abuela'],['visited','V','visitó'],['us','O','nos'],['later','T','más tarde']],tr:{we:['O','Después del verbo va <b>us</b>, no we.']},om:'Abuela + visited + us + later.',br:'<b>nos</b> visitó → visited <b>us</b>: el «nos» pasa después del verbo.',
+ why:[['us-objeto','¿Por qué «us» y no «we»?','<b>we</b> hace la acción. Cuando <b>recibe</b> la acción (va después del verbo) cambia a <b>us</b>. En español «nos» va antes del verbo; en inglés, después.']]},
+{en:'What was in the box?',es:'¿Qué había en la caja?',b:[['Coco','S','Coco'],['was','V','estaba'],['in the box','L','en la caja']],tr:{were:['V','Coco es uno → was.']},om:'Coco + was + in the box.',br:'en la caja → <b>in</b> the box.',
+ why:[['in-dentro','¿Por qué «in»?','Coco estaba <b>dentro</b> de la caja → in.']]},
+{en:'Who cooked breakfast?',es:'¿Quién preparó el desayuno?',b:[['Mom and I','S','mamá y yo'],['cooked','V','preparamos'],['it','O','lo']],tr:{'Mom and me':['S','Los que hacen la acción van con <b>I</b>: Mom and I.']},om:'Mom and I + cooked + it.',br:'lo preparamos → cooked <b>it</b>: «lo» va después del verbo.',
+ why:[['mom-and-i','¿Por qué «Mom and I»?','Los que hacen la acción van antes del verbo, con <b>I</b> (no me). Y en inglés, por cortesía, <b>I</b> va al final: Mom and I.'],['it-objeto','¿Por qué «it» al final?','«Lo» (el desayuno) recibe la acción → va <b>después</b> del verbo: cooked it.']]},
+{en:'How was the water?',es:'¿Cómo estaba el agua?',b:[['it','S','(ella)'],['was','V','estaba'],['very cold','C','muy fría']],tr:{were:['V','El agua es una sola cosa → was.']},om:'It + was + very cold.',br:'Estaba fría → <b>It</b> was cold: el sujeto se dice aunque sea una cosa.',
+ why:[['it-cosa','¿Por qué «it»?','El agua es una cosa → <b>it</b>. Y en inglés el sujeto nunca se calla.']]},
+{en:"Were abuela's apples green?",es:'¿Las manzanas de la abuela eran verdes?',b:[['yes,','A','sí,'],['they','S','ellas'],['were','V','eran'],['green','C','verdes']],tr:{was:['V','Las manzanas son <b>varias</b> → were.']},om:'Yes, + they + were + green.',br:'Sí, eran verdes → Yes, <b>they were</b> green.',
+ why:[['they-were','¿Por qué «they were»?','Las manzanas son varias → <b>they</b>, y con they va <b>were</b>.']]},
+{en:'What happened to the old flower?',es:'¿Qué le pasó a la flor vieja?',b:[['the flower','S','la flor'],['died','V','murió'],['yesterday','T','ayer']],tr:{die:['V','Pasó <b>ayer</b> → died.']},alt:[[2,0,1]],om:'The flower + died + yesterday.',br:'muri<b>ó</b> → di<b>ed</b>.',
+ why:[['ed-e','¿Por qué «died»?','die termina en <b>e</b> → solo se agrega -d: died.'],['yesterday-pos','¿Dónde va «yesterday»?','Al final o al inicio.']]},
+{en:'Ask Ravi: was he at home?',es:'Pregúntale a Ravi si estuvo en casa.',q:1,b:[['were','V','estuviste'],['you','S','tú'],['at home','L','en casa']],tr:{was:['V','Le hablas a Ravi: <b>you</b> → <b>were</b>.']},om:'Were + you + at home?',br:'¿Estuviste en casa? → <b>Were you</b> at home?',
+ why:[['were-you','¿Por qué «were»?','Le hablas a él directamente: you → were (siempre, aunque sea uno).']]}
+]};
+</script>
+<script src="../../comun/ordenar.js"></script>
+<!-- JUCUM English Center · seguimiento de progreso (NO QUITAR) -->
+<script src="https://jucum-english-center.netlify.app/jucum-connect.js"></script>
+</body>
+</html>

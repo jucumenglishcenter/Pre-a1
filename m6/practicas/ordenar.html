@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordena la oración · Feelings, States &amp; Qualities · JUCUM English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 🧩 ORDENA LA ORACIÓN · Pre-A1 M6 Feelings, States & Qualities (Past Simple irregular: went, came, had, got, made, gave, took) · 15 oraciones de las stories y diálogos (2·2·5·6). Formato en m1/practicas/ordenar.html. */
+window.ORD={title:'🧩 Ordena la oración',sub:'Pre-A1 · M6 · Feelings, States & Qualities',reportId:'PREA1_M6_ordenar',pass:75,
+intro:{f:['S','V','L'],parts:[['S','quién lo hizo.'],['V','la acción en pasado. Algunos verbos no llevan -ed: <b>cambian de forma</b> (go → went).'],['L','adónde o dónde: to school, outside.']],why:'El orden es el de siempre: quién + qué hizo + lo demás. Lo nuevo es que los verbos más usados tienen su propio pasado, y hay que reconocerlos.'},
+NEW:{2:{h:'🆕 Dar algo a alguien: gave me…',f:['S','V','O','O'],p:'Con <b>give</b> hay dos cosas: a quién y qué. En inglés va primero <b>a quién</b> (me, her, them) y después <b>qué</b> (a gold star). Todo después del verbo.',ex:'She gave me a gold star.'}},
+D:[
+{es:'Fui a la escuela.',b:[['I','S','yo'],['went','V','fui'],['to school','L','a la escuela']],tr:{goed:['V','go es irregular: su pasado es <b>went</b>.']},om:'I + went + to school.',br:'Fui → I <b>went</b>: el «yo» se dice.',
+ why:[['irreg','¿Por qué «went» y no «goed»?','Los verbos que más se usan (go, come, have, make…) son tan antiguos que conservan su <b>propia</b> forma de pasado. go → <b>went</b>. Hay que aprenderlos como palabras nuevas, igual que en español «ir» → «fui».'],['to-school','¿Por qué «to school» sin «the»?','Cuando vas a la escuela <b>a estudiar</b>, se dice to school, sin the. (Igual: to bed, at home.)']]},
+{es:'Mi mamá hizo un buen desayuno.',b:[['my mom','S','mi mamá'],['made','V','hizo'],['a good breakfast','O','un buen desayuno']],tr:{maked:['V','make es irregular: <b>made</b>.']},om:'My mom + made + a good breakfast.',br:'hizo → <b>made</b>.',
+ why:[['made','¿Por qué «made»?','make → <b>made</b>. No lleva -ed porque es de los verbos irregulares.'],['adj-delante','¿Por qué «a good breakfast»?','good describe el desayuno → va delante.']]},
+{es:'Ella me dio una estrella dorada.',b:[['she','S','ella'],['gave','V','dio'],['me','O','me'],['a gold star','O','una estrella dorada']],tr:{gived:['V','give es irregular: <b>gave</b>.']},om:'She + gave + me + a gold star.',br:'<b>me</b> dio → gave <b>me</b>: el «me» pasa después del verbo.',
+ why:[['give-me','¿Por qué «gave me a gold star»?','Con <b>give</b>, primero <b>a quién</b> (me) y después <b>qué</b> (a gold star). En español el «me» va antes del verbo; en inglés va después.'],['sust-delante','¿Por qué «gold star»?','gold dice de qué es la estrella → va delante.']]},
+{es:'Saqué una gran nota.',b:[['I','S','yo'],['got','V','saqué'],['a great grade','O','una gran nota']],tr:{getted:['V','get es irregular: <b>got</b>.']},om:'I + got + a great grade.',br:'saqué una nota → <b>got</b> a grade.',
+ why:[['got','¿Por qué «got»?','get → <b>got</b>. get sirve para conseguir, recibir, sacar: got a grade (saqué una nota).']]},
+{es:'Mi amiga Ana vino conmigo.',b:[['my friend Ana','S','mi amiga Ana'],['came','V','vino'],['with me','L','conmigo']],tr:{comed:['V','come es irregular: <b>came</b>.']},om:'My friend Ana + came + with me.',br:'conmigo → <b>with me</b>.',
+ why:[['came','¿Por qué «came»?','come → <b>came</b>.'],['with-me','¿Por qué «with me»?','«Conmigo» en inglés son dos palabras: <b>with</b> + <b>me</b>.']]},
+{es:'Tomamos la misma calle.',b:[['we','S','nosotros'],['took','V','tomamos'],['the same street','O','la misma calle']],tr:{taked:['V','take es irregular: <b>took</b>.']},om:'We + took + the same street.',br:'tomamos → <b>took</b>.',
+ why:[['took','¿Por qué «took»?','take → <b>took</b>.'],['the-same','¿Por qué «the same»?','same siempre va con <b>the</b>: the same street (la misma calle).']]},
+{es:'Tuvimos un examen.',b:[['we','S','nosotros'],['had','V','tuvimos'],['a test','O','un examen']],tr:{haved:['V','have es irregular: <b>had</b>.']},om:'We + had + a test.',br:'tuvimos → <b>had</b>.',
+ why:[['had','¿Por qué «had»?','have → <b>had</b>. Y sirve igual para todos: I had, she had, we had (en pasado ya no existe has).']]},
+{es:'Después de clases jugamos afuera.',b:[['after class','T','después de clases'],['we','S','nosotros'],['played','V','jugamos'],['outside','L','afuera']],tr:{play:['V','Pasó <b>ayer</b> → play<b>ed</b>.']},alt:[[1,2,3,0]],om:'After class + we + played + outside.',br:'jugamos → play<b>ed</b>.',
+ why:[['regular-vs','¿Por qué «played» sí lleva -ed?','play es <b>regular</b>: solo se agrega -ed. Los irregulares (went, made, gave…) son pocos y se aprenden de memoria; la mayoría lleva -ed.'],['tiempo-pos','¿Dónde va «after class»?','Cuándo va al inicio o al final, nunca entre we y played.']]},
+{es:'Papá hizo una torta de chocolate.',b:[['Dad','S','papá'],['made','V','hizo'],['a chocolate cake','O','una torta de chocolate']],tr:{'a cake of chocolate':['O','En inglés de qué es va <b>delante</b>: chocolate cake.']},om:'Dad + made + a chocolate cake.',br:'torta <b>de chocolate</b> → <b>chocolate</b> cake.',
+ why:[['sust-delante','¿Por qué «chocolate cake»?','Cuando una cosa dice <b>de qué es</b> otra, va delante: chocolate cake, gold star. La palabra principal (cake) va al final.']]},
+{en:"What was grandma's gift?",es:'¿Cuál fue el regalo de la abuela?',b:[['she','S','ella'],['gave','V','dio'],['her','O','le'],['a green book','O','un libro verde']],tr:{'to her':['O','Usaste <b>to her</b>. Con give, a quién va <b>directo</b>, sin to: gave her a green book.']},om:'She + gave + her + a green book.',br:'<b>le</b> dio → gave <b>her</b>.',
+ why:[['her-objeto','¿Por qué «her» y no «she»?','<b>she</b> es para la que hace la acción. La que <b>recibe</b> va después del verbo como <b>her</b>.'],['give-sin-to','¿Por qué no lleva «to»?','En español decimos «le dio <b>a</b> ella». En inglés, cuando a quién va justo después de give, no lleva to: gave <b>her</b> a book.']]},
+{en:'The farm trip: what happened at seven?',es:'El viaje a la granja: ¿qué pasó a las siete?',b:[['the bus','S','el bus'],['came','V','llegó'],['at seven','T','a las siete']],tr:{comed:['V','come → <b>came</b>.']},om:'The bus + came + at seven.',br:'llegó → <b>came</b>.',
+ why:[['came','¿Por qué «came»?','come → <b>came</b>.'],['at-hora','¿Por qué «at seven»?','Para la hora se usa <b>at</b>.']]},
+{en:'What did Doña Rosa give the kids?',es:'¿Qué les dio Doña Rosa a los niños?',b:[['she','S','ella'],['gave','V','dio'],['them','O','les'],['green hats','O','sombreros verdes']],tr:{they:['O','Los que reciben van como <b>them</b>, no they.']},om:'She + gave + them + green hats.',br:'<b>les</b> dio → gave <b>them</b>.',
+ why:[['them-objeto','¿Por qué «them»?','<b>they</b> hace la acción; los que <b>reciben</b> van después del verbo como <b>them</b>.'],['plural-s','¿Por qué «hats»?','Uno para cada niño: varios → -s.']]},
+{en:'What did Diego get from the cow?',es:'¿Qué sacó Diego de la vaca?',b:[['he','S','él'],['got','V','sacó'],['fresh milk','O','leche fresca']],tr:{getted:['V','get → <b>got</b>.']},om:'He + got + fresh milk.',br:'leche fresca → <b>fresh milk</b>.',
+ why:[['got','¿Por qué «got»?','get → <b>got</b>.'],['adj-delante','¿Por qué «fresh milk»?','fresh describe la leche → va delante.']]},
+{en:'How many eggs did they take?',es:'¿Cuántos huevos tomaron?',b:[['they','S','ellos'],['took','V','tomaron'],['eight eggs','O','ocho huevos']],tr:{'eight egg':['O','Son <b>ocho</b> → eggs, con -s.']},om:'They + took + eight eggs.',br:'tomaron → <b>took</b>.',
+ why:[['took','¿Por qué «took»?','take → <b>took</b>.'],['plural-s','¿Por qué «eggs»?','Son ocho → -s.']]},
+{en:'Ask Diego: was the farm big?',es:'Pregúntale a Diego si la granja era grande.',q:1,b:[['was','V','era'],['the farm','S','la granja'],['big','C','grande']],tr:{were:['V','The farm es <b>una</b> → was.']},om:'Was + the farm + big?',br:'¿La granja era grande? → <b>Was the farm</b> big?',
+ why:[['was-preg','¿Por qué «was» va primero?','Para preguntar, <b>was</b> salta delante del sujeto, igual que is: The farm was big → <b>Was</b> the farm big?']]}
+]};
+</script>
+<script src="../../comun/ordenar.js"></script>
+<!-- JUCUM English Center · seguimiento de progreso (NO QUITAR) -->
+<script src="https://jucum-english-center.netlify.app/jucum-connect.js"></script>
+</body>
+</html>

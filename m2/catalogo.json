@@ -159,6 +159,14 @@
       "name": "Transform",
       "group": "T4 · WH Questions",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t4-wh-questions/transform.html"
+    },
+    {
+      "id": "ordenar",
+      "type": "grammar",
+      "name": "Ordena la oración",
+      "group": "🧩 Ordena la oración",
+      "location": "home",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/ordenar.html"
     }
   ]
 }

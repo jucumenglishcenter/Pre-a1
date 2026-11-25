@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordena la oración · Home, School &amp; Objects · JUCUM English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 🧩 ORDENA LA ORACIÓN · Pre-A1 M4 Home, School & Objects (Prepositions · Present Continuous) · 15 oraciones de las stories y diálogos (2·2·5·6). Formato en m1/practicas/ordenar.html. */
+window.ORD={title:'🧩 Ordena la oración',sub:'Pre-A1 · M4 · Home, School & Objects',reportId:'PREA1_M4_ordenar',pass:75,
+intro:{f:['S','V','I','O'],parts:[['S','quién hace la acción.'],['V','am / is / are: dice que pasa <b>ahora</b>.'],['I','la acción con -ing (painting = pintando).'],['O','qué cosa: my house, a green bus.']],why:'«Estoy pintando» tiene dos piezas en español, y en inglés también: <b>am</b> + <b>painting</b>. Van juntas y en ese orden: primero am / is / are (que cambia con el sujeto) y después la acción con -ing.'},
+NEW:{2:{h:'🆕 Dónde: under, near, in, on',f:['S','V','L'],p:'Las palabras de lugar van <b>delante</b> de la cosa: under the tree, near the door. Muchas son una sola palabra donde el español usa dos («cerca de» = near, «debajo de» = under).',ex:'We eat under the big tree.'},
+4:{h:'🆕 No + -ing, y preguntas',f:['S','V','N','I'],p:'Como con to be: <b>not</b> va después de am / is / are, y la acción -ing al final (is not looking). Para preguntar, am / is / are salta adelante (<b>Are</b> you using…?).',ex:'Mom is not looking.'}},
+D:[
+{es:'Estoy pintando mi casa.',b:[['I','S','yo'],['am','V','estoy'],['painting','I','pintando'],['my house','O','mi casa']],tr:{paint:['I','Usaste <b>paint</b>. Para algo que pasa <b>ahora</b> se usa la forma con -ing: painting.']},om:'I + am + painting + my house.',br:'estoy pint<b>ando</b> → am paint<b>ing</b>.',
+ why:[['cont-dos','¿Por qué «am» + «painting»?','«Estoy pintando» tiene <b>dos piezas</b> en español (estoy + pintando) y en inglés también: am + painting. Si falta una, ya no se entiende que pasa ahora: «I painting» ✘ o «I am paint» ✘.'],['ing-ando','¿Qué es -ing?','<b>-ing</b> es como -ando / -iendo en español: paint → painting (pintando), read → reading (leyendo).']]},
+{es:'Tomás está pintando un bus verde.',b:[['Tomás','S','Tomás'],['is','V','está'],['painting','I','pintando'],['a green bus','O','un bus verde']],tr:{'a bus green':['O','En inglés el color va <b>antes</b> de la cosa: a <b>green</b> bus.']},om:'Tomás + is + painting + a green bus.',br:'un bus verde → a <b>green bus</b>.',
+ why:[['is-sujeto','¿Por qué «is» y no «am»?','am / is / are cambia según el sujeto, igual que antes: Tomás es uno (he) → <b>is</b>. La parte -ing no cambia nunca.'],['adj-delante','¿Por qué «green» va antes de «bus»?','La palabra que describe (el color también) va <b>delante</b> de la cosa.']]},
+{es:'Comemos bajo el árbol grande.',b:[['we','S','nosotros'],['eat','V','comemos'],['under the big tree','L','bajo el árbol grande']],tr:{'in the big tree':['L','<b>in</b> es «dentro de». Bajo el árbol = <b>under</b>.']},om:'We + eat + under the big tree.',br:'bajo el árbol grande → under the <b>big tree</b>.',
+ why:[['under','¿Por qué «under»?','<b>under</b> = debajo de. El árbol nos cubre desde arriba.'],['lugar-final','¿Por qué el lugar va al final?','Primero quién y qué hace; <b>dónde</b> es información extra y va al final.']]},
+{es:'Las llaves cuelgan cerca de la puerta.',b:[['the keys','S','las llaves'],['hang','V','cuelgan'],['near the door','L','cerca de la puerta']],tr:{hangs:['V','The keys son <b>varias</b> → hang, sin -s.']},om:'The keys + hang + near the door.',br:'cerca <b>de</b> la puerta → <b>near</b> the door.',
+ why:[['near','¿Por qué «near» sin «of»?','«Cerca de» son dos palabras en español; en inglés es una: <b>near</b>. No se agrega «of».'],['plural-verbo','¿Por qué «hang» sin -s?','Son varias llaves (they) → el verbo va sin -s.']]},
+{es:'Mamá no está mirando.',b:[['Mom','S','mamá'],['is','V','está'],['not','N','no'],['looking','I','mirando']],tr:{'does not':['N','does not es para cosas de <b>siempre</b>. Para algo que pasa <b>ahora</b>: is not looking.']},om:'Mom + is + not + looking.',br:'no está mirando → is <b>not</b> looking.',
+ why:[['cont-neg','¿Dónde va «not»?','Igual que con to be: <b>not</b> va después de is, y la acción -ing al final: is not looking. No hace falta «do», porque ya hay un ayudante: is.']]},
+{es:'Papá está preparando la cena.',b:[['Dad','S','papá'],['is','V','está'],['making','I','preparando'],['the dinner','O','la cena']],tr:{makeing:['I','make pierde la <b>e</b> antes de -ing: <b>making</b>.']},om:'Dad + is + making + the dinner.',br:'preparar la cena → <b>make</b> dinner: make sirve para «hacer» y «preparar».',
+ why:[['ing-e','¿Por qué «making» sin e?','Si el verbo termina en <b>e</b>, la e se va antes de -ing: make → making, write → writing. Así no quedan dos vocales juntas (makeing).']]},
+{es:'Lara está dibujando cerca de mí.',b:[['Lara','S','Lara'],['is','V','está'],['drawing','I','dibujando'],['near me','L','cerca de mí']],tr:{'near I':['L','Después de near va <b>me</b>, no I.']},om:'Lara + is + drawing + near me.',br:'cerca de <b>mí</b> → near <b>me</b>.',
+ why:[['me-objeto','¿Por qué «me» y no «I»?','<b>I</b> es para el que hace la acción (va antes del verbo). Después de near, with, to… se usa <b>me</b>. En español pasa igual: «yo» → «mí».']]},
+{es:'¿Qué estás haciendo?',q:1,b:[['what','Q','qué'],['are','V','estás'],['you','S','tú'],['doing','I','haciendo']],tr:{do:['I','Para algo que pasa ahora: <b>doing</b> (haciendo).']},om:'What + are + you + doing?',br:'¿Qué estás haciendo? → What <b>are you</b> doing?',
+ why:[['cont-preg','¿Por qué «are» va antes de «you»?','Igual que con to be: para preguntar, <b>are</b> salta delante del sujeto. La acción -ing se queda al final.'],['wh-primero','¿Por qué «what» va primero?','Es lo que quieres saber.']]},
+{es:'¿Estás usando los plumones?',q:1,b:[['are','V','estás'],['you','S','tú'],['using','I','usando'],['the markers','O','los plumones']],tr:{useing:['I','use pierde la <b>e</b>: <b>using</b>.']},om:'Are + you + using + the markers?',br:'¿Estás usando…? → <b>Are you using</b>…?',
+ why:[['cont-preg','¿Por qué empieza con «Are»?','Sin palabra de pregunta, la señal es el verbo adelante: You are using → <b>Are you</b> using?'],['ing-e','¿Por qué «using»?','use termina en e → la e se va: using.']]},
+{en:'What is Ana doing?',es:'¿Qué está haciendo Ana?',b:[['she','S','ella'],['is','V','está'],['washing','I','lavando'],['the brushes','O','los pinceles']],tr:{wash:['I','Pasa <b>ahora</b> → is wash<b>ing</b>.']},om:'She + is + washing + the brushes.',br:'lavando → wash<b>ing</b>.',
+ why:[['cont-dos','¿Por qué «is washing»?','Pasa ahora → dos piezas: is + washing.'],['plural-es','¿Por qué «brushes» con -es?','Si la palabra termina en <b>sh, ch, s, x</b>, el plural es <b>-es</b>: brush → brushes. Así se puede pronunciar (brush-es).']]},
+{en:'Where are the markers?',es:'¿Dónde están los plumones?',b:[['the markers','S','los plumones'],['are','V','están'],['in a box','L','en una caja']],tr:{is:['V','The markers son <b>varios</b> → are.']},om:'The markers + are + in a box.',br:'en una caja → <b>in</b> a box (dentro).',
+ why:[['in-dentro','¿Por qué «in»?','<b>in</b> = dentro de. Los plumones están adentro de la caja. (on sería encima.)'],['are-plural','¿Por qué «are»?','Son varios → are.']]},
+{en:'What is Dad reading?',es:'¿Qué está leyendo papá?',b:[['he','S','él'],['is','V','está'],['reading','I','leyendo'],['his work emails','O','sus correos del trabajo']],tr:{reads:['I','Pasa <b>ahora</b> → is reading.']},om:'He + is + reading + his work emails.',br:'correos <b>del trabajo</b> → <b>work</b> emails.',
+ why:[['sust-delante','¿Por qué «work emails»?','<b>work</b> dice qué tipo de correos son, por eso va <b>delante</b>, como un adjetivo: work emails (correos del trabajo).'],['cont-dos','¿Por qué «is reading»?','Lo está haciendo en ese momento.']]},
+{en:'Is Baby Luli sleeping?',es:'¿La bebé Luli está durmiendo?',b:[['no,','A','no,'],['she','S','ella'],['is','V','está'],['not','N','no'],['sleeping','I','durmiendo']],tr:{'does not':['N','La pregunta usó <b>is</b> → se responde con is: she is not sleeping.']},om:'No, + she + is + not + sleeping.',br:'No, no está durmiendo → <b>No</b>, she is <b>not</b> sleeping.',
+ why:[['resp-igual','¿Por qué «is not» y no «does not»?','Se responde con el <b>mismo</b> ayudante de la pregunta: Is…? → she is / she is not.'],['no-y-not','¿Por qué «no» y también «not»?','<b>No,</b> responde la pregunta; <b>not</b> niega dentro de la oración.']]},
+{en:'Where is Toby sleeping?',es:'¿Dónde está durmiendo Toby?',b:[['he','S','él'],['is','V','está'],['sleeping','I','durmiendo'],['by the door','L','junto a la puerta']],tr:{sleep:['I','Pasa <b>ahora</b> → is sleep<b>ing</b>.']},om:'He + is + sleeping + by the door.',br:'junto a la puerta → <b>by</b> the door.',
+ why:[['by','¿Por qué «by»?','<b>by</b> = junto a, al lado. Toby está pegadito a la puerta.'],['lugar-final','¿Por qué el lugar va al final?','Dónde es información extra → al final.']]},
+{en:'Why is Arjun under the table?',es:'¿Por qué Arjun está bajo la mesa?',b:[['they','S','ellos'],['are','V','están'],['playing','I','jugando'],['hide and seek','O','a las escondidas']],tr:{is:['V','Hablas de <b>varios</b> (they) → are.']},om:'They + are + playing + hide and seek.',br:'jugar <b>a las</b> escondidas → play hide and seek (sin «a las»).',
+ why:[['they-are','¿Por qué «they are»?','Juegan varios (Arjun y sus hermanos) → <b>they</b>, y con they va <b>are</b>.'],['play-juego','¿Por qué «playing hide and seek» sin «a»?','En español se juega «<b>a</b>» algo. En inglés el juego va directo después de play: play football, play hide and seek.']]}
+]};
+</script>
+<script src="../../comun/ordenar.js"></script>
+<!-- JUCUM English Center · seguimiento de progreso (NO QUITAR) -->
+<script src="https://jucum-english-center.netlify.app/jucum-connect.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* LECTOR DE STORIES · STORY-LECTOR-V1 (24-nov-2026) · formato aprobado 23-oct («Formato Story con imagenes v1»). Compartido por todas las story.html del repo. */
+/* LECTOR DE STORIES · STORY-LECTOR-V2 (3-dic-2026) · V1 (24-nov-2026) · formato aprobado 23-oct («Formato Story con imagenes v1»). Compartido por todas las story.html del repo. */
 :root{--bg:#ECEAE3;--border:#E8E5DC;--soft:#6b6b6b;--fd:'Fredoka','Nunito',sans-serif;--fb:'Nunito',sans-serif;--fs:'Lexend',sans-serif;--shadow:0 2px 4px rgba(0,0,0,.07),0 10px 30px rgba(0,0,0,.14);--shadow-sm:0 1px 2px rgba(0,0,0,.06),0 3px 10px rgba(0,0,0,.09);--lp:#2196F3;--ld:#0D47A1;--ll:#E3F2FD;--lm:#BBDEFB;--lg:linear-gradient(135deg,#1565C0,#2196F3 60%,#64B5F6);--tint:#F1F7FE}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}body{margin:0;background:var(--bg);color:#2a2a2a;font-family:var(--fb)}a{color:var(--ld)}a:hover{color:var(--lp)}
@@ -135,3 +135,21 @@ kbd{font-family:var(--fb);font-weight:900;font-size:11px;background:#F4F1E8;bord
 .tuto .td{display:flex;gap:6px;justify-content:center;margin:16px 0 12px}.tuto .td i{width:8px;height:8px;border-radius:50%;background:var(--lm)}.tuto .td i.on{background:var(--lp);width:22px;border-radius:5px}
 .tuto .tbn{display:flex;justify-content:space-between;gap:10px}.tuto .tbn button{min-height:46px;border-radius:13px;font:800 14px var(--fb);cursor:pointer;padding:0 16px}
 .tuto .tp{border:1.5px solid var(--lm);background:#fff;color:var(--ld)}.tuto .tnx{flex:1;max-width:220px;margin-left:auto;border:none;background:var(--lg);color:#fff}
+
+/* ===== V2 · computadora (3-dic-2026): imagen y texto lado a lado sin pulsar ⛶ ===== */
+#app.wide{max-width:min(1600px,calc((100vh - 28px)*16/9));max-width:min(1600px,calc((100dvh - 28px)*16/9));padding:14px 0}
+#app.wide .screen.proj{border-radius:22px;box-shadow:var(--shadow)}
+.proj.wide .mback{display:block}
+.proj.wide:not(.fs) .mhead{background:var(--lg);border-radius:22px 22px 0 0}
+#app.pickw{max-width:1040px}
+#app.pickw .pick{border-radius:22px;box-shadow:var(--shadow)}
+#app.pickw .pick .ph{padding:30px 28px 22px}
+#app.pickw .pick .pl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px}
+#app.pickw .pc{grid-template-columns:minmax(0,1fr);padding:10px}
+#app.pickw .pc img{width:100%}
+#app.pickw .pc b{font-size:18px}
+.screen[data-img="off"] .stage{display:none} /* V2: sin imagen también en vista de computadora */
+.seg-l{font-size:11px;font-weight:900;color:var(--soft);margin:2px 2px 3px}
+.segs{display:grid;gap:4px;background:#F0EDE4;border-radius:12px;padding:3px;margin-bottom:8px}
+.segs button{border:none;background:transparent;border-radius:9px;min-height:36px;padding:6px 4px;font-family:var(--fb);font-weight:800;font-size:12px;color:var(--soft);cursor:pointer}
+.segs button.on{background:#fff;color:var(--ld);box-shadow:var(--shadow-sm)}

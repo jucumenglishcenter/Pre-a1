@@ -1,11 +1,14 @@
-/* LECTOR DE STORIES · STORY-LECTOR-V1 (24-nov-2026). Formato aprobado el 23-oct («plantilla story/Formato Story con imagenes v1.md»).
+/* LECTOR DE STORIES · STORY-LECTOR-V2 (3-dic-2026): vista de computadora lado a lado + zoom centrado + velocidad 0.5× (inicial) y acento US/UK. V1 (24-nov-2026). Formato aprobado el 23-oct («plantilla story/Formato Story con imagenes v1.md»).
  * Cada story.html define window.LECTOR = {lvl, mod, img:'story-img/', data:STORYDATA, gloss:GLOSS, shots:{n:{paras:{i:{img,b,s}}, dlg:{img,b,s}}}} y carga este archivo.
  * Enganches con la plataforma (iguales al lector anterior): JUCUM_CONNECT.setActivePart(n) al elegir · savePart(n,100,0) + evento 'jucum:done' al terminar · getCompletedParts para los ✓. */
 (function(){
 const CFG=window.LECTOR;let SN=1,D=null,STORY=[],DLG=[],CUR=null;const cloudDone={};
 const PKEY=n=>'jec_lector_'+location.pathname+'_'+n;
 const PH=encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024"><rect width="1536" height="1024" fill="#E3ECF5"/></svg>');
-const srcOf=(img,small)=>img&&(CFG.shots[SN]||{}).ready!==false?CFG.img+'s'+SN+'/'+img+(small?'-640':'')+'.webp':'data:image/svg+xml,'+PH;
+/* V2: cada story puede traer su carpeta de imágenes (shots[n].dir), así una story que cambia de módulo sigue usando sus imágenes donde están */
+const imgDir=()=>(CFG.shots[SN]||{}).dir||CFG.img+'s'+SN+'/';
+const srcOf=(img,small)=>(small=small||!!CFG.smallOnly,img)&&(CFG.shots[SN]||{}).ready!==false?imgDir()+img+(small?'-640':'')+'.webp':'data:image/svg+xml,'+PH;
+const WIDE=()=>window.innerWidth>=1000&&window.innerWidth>window.innerHeight*1.15;
 const LX={
  passes(){try{return +localStorage.getItem(PKEY(SN)+'_p')||0}catch(e){return 0}},
  savePasses(p){try{localStorage.setItem(PKEY(SN)+'_p',p)}catch(e){}},
@@ -22,8 +25,16 @@ const shotOf=(sc,si)=>{const s=sc.s[si];if(!s||s[0]==='g')return{x:50,y:50,z:1};
 const pairHTML=q=>`${q.sp?`<span class="sp">${q.sp}</span>`:''}<span class="en">${q.en}</span><span class="es">${q.es}</span>`;
 let CURSAY=null,PLAYING=null,FOCUS=null;
 function stopSay(){if(CURSAY){CURSAY();CURSAY=null}try{speechSynthesis.cancel()}catch(e){}}
+/* V2 · AUDIO (3-dic): velocidad 0.5× a 1.25× y acento US/UK con voz elegida de verdad; se recuerda en el equipo */
+const AKEY='jec_story_audio_v1';const AUD=(()=>{try{return JSON.parse(localStorage.getItem(AKEY))||{}}catch(e){return {}}})();
+function saveAud(o){try{localStorage.setItem(AKEY,JSON.stringify({rate:o.rate,voice:o.voice}))}catch(e){}}
+let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
+const GOOD=/natural|neural|online|google|samantha|ava|allison|aria|jenny|guy|daniel|serena|libby|sonia|ryan|kate|arthur|martha/i;
+function pickVoice(acc){if(!VOICES.length)loadVoices();const L=acc==='UK'?'en-gb':'en-us';const vs=VOICES.filter(v=>(v.lang||'').replace('_','-').toLowerCase().startsWith(L));
+ if(!vs.length)return null;return vs.slice().sort((a,b)=>(GOOD.test(b.name)?1:0)-(GOOD.test(a.name)?1:0)||(b.localService?0:1)-(a.localService?0:1))[0]}
 function say(text,onend,o){stopSay();let done=false;const t=setTimeout(()=>fin(),text.split(/\s+/).length*650/(o.rate||1)+2500);function fin(){if(done)return;done=true;clearTimeout(t);onend&&onend()}
-CURSAY=()=>{done=true;clearTimeout(t)};try{const u=new SpeechSynthesisUtterance(text);u.lang=o.voice==='UK'?'en-GB':'en-US';u.rate=o.rate||1;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}}
+CURSAY=()=>{done=true;clearTimeout(t)};try{const u=new SpeechSynthesisUtterance(text);u.lang=o.voice==='UK'?'en-GB':'en-US';const pv=pickVoice(o.voice);if(pv)u.voice=pv;u.rate=o.rate||1;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}}
 const TPL=`<div class="mhead"><button class="mback">‹</button><div class="mh-info"><b class="tt"></b><span class="msub"></span></div><div class="ring"><svg width="26" height="26" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"></circle><circle class="rf" cx="17" cy="17" r="14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" transform="rotate(-90 17 17)"></circle></svg><div class="t"><span class="rt">0:00</span><small class="rdc"></small></div></div><button class="pexit">✕ Salir (Esc)</button></div>
 <div class="main"><div class="stage"><div class="cv"><div class="zoom"><img alt=""></div></div><span class="chip sc"></span><span class="chip tap">👆 Toca la imagen para leer</span><span class="chip kc">⌨ Teclado activo · ? atajos</span><div class="subt"></div></div>
 <div class="txtw"><div class="txt"></div><div class="fadeT"></div><div class="fadeB"></div><div class="veil"><b>👀 Mira la imagen</b><span>¿Qué está pasando? Imagínalo y luego toca la imagen para leer.</span><div class="vb"><button class="rv">📖 Ver el texto</button><button class="s ls">🎧 Escuchar primero</button></div></div></div></div>
@@ -33,7 +44,7 @@ const TPL=`<div class="mhead"><button class="mback">‹</button><div class="mh-i
 <div class="scrim"></div>
 <div class="tray"><div class="trh"><b>☰ Herramientas</b><button class="x">✕</button></div>
 <div class="tg"><h5>Leer</h5><div class="tgr"><button class="tb" data-a="datos"><i>💡</i><span>Datos</span></button><button class="tb" data-a="voc"><i>📖</i><span>Vocabulario</span></button><button class="tb" data-a="full"><i>📄</i><span>Texto completo</span></button><button class="tb" data-a="look"><i>👀</i><span>Mirar primero</span></button><button class="tb" data-a="tuto"><i>❓</i><span>Cómo se usa</span></button></div></div>
-<div class="tg"><h5>Audio y ritmo</h5><div class="tgr"><button class="tb" data-a="voice"><i>🔊</i><span>Voz <b class="vv">US</b></span></button><button class="tb" data-a="speed"><i class="spi">🐢</i><span>Velocidad <b class="spv"></b></span></button><button class="tb" data-a="dlg"><i>💬</i><span class="dlgl">Ver diálogo</span></button><button class="tb" data-a="done"><i>✅</i><span class="donel">Terminé de leer</span></button></div></div>
+<div class="tg"><h5>Audio y ritmo</h5><div class="seg-l">Velocidad</div><div class="segs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button></div><div class="seg-l">Acento</div><div class="segs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-v="US">🇺🇸 Americano</button><button data-v="UK">🇬🇧 Británico</button></div><div class="tgr" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="tb" data-a="dlg"><i>💬</i><span class="dlgl">Ver diálogo</span></button><button class="tb" data-a="done"><i>✅</i><span class="donel">Terminé de leer</span></button></div></div>
 <div class="tg"><h5>Pantalla</h5><div class="lays" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-l="tele">📜 Texto que avanza</button><button data-l="subs">🎬 Subtítulos</button></div><div class="tgr"><button class="tb on" data-a="img"><i>🖼</i><span>Imágenes</span></button><button class="tb" data-a="am"><i>A−</i><span>Letra</span></button><button class="tb" data-a="ap"><i>A+</i><span>Letra</span></button><button class="tb" data-a="proj"><i>⛶</i><span class="pjl">Pantalla completa</span></button></div></div>
 <div class="kh">⌨ Con teclado: <kbd>Espacio</kbd> pausa · <kbd>←</kbd> <kbd>→</kbd> oración · <kbd>?</kbd> todos los atajos</div></div>
 <div class="sheet dsh"><button class="x">✕</button><h4>💡 Datos de traducción</h4><div class="sb"></div></div>
@@ -43,9 +54,9 @@ const TPL=`<div class="mhead"><button class="mback">‹</button><div class="mh-i
 <div class="endov"><div class="ec"><div style="font-size:34px">📖</div><b>¡Llegaste al final!</b><p class="es2"></p><button class="emk">✅ Marcar que terminé de leer</button><button class="s erst">↺ Volver al inicio</button><button class="s ecl">Seguir aquí</button></div></div>
 <div class="toast"></div>`;
 function build(el,o){
-const S={passes:LX.passes(),pass:new Set(),view:'story',lay:o.lay,text:'both',m2:'listen',wpm:100,rate:1,voice:'US',rs:17,cur:0,playing:false,gi:0,end:0,tmr:0,read:new Set(),heard:new Set(),enter:null,lastAct:0,secs:0,look:false,revealed:new Set(),imgSrc:'',proj:!!o.proj,fixed:!!o.proj,lock:0,img:true,swiped:false,calmT:0,done:false};
+const S={passes:LX.passes(),pass:new Set(),view:'story',lay:o.lay,text:'both',m2:'listen',wpm:Math.round(100*(AUD.rate||0.5)),rate:AUD.rate||0.5,voice:AUD.voice==='UK'?'UK':'US',rs:17,cur:0,playing:false,gi:0,end:0,tmr:0,read:new Set(),heard:new Set(),enter:null,lastAct:0,secs:0,look:false,revealed:new Set(),imgSrc:'',proj:!!o.proj||!!o.wide,fixed:!!o.proj,wide:!!o.wide,lock:0,img:(CFG.shots[SN]||{}).ready!==false,swiped:false,calmT:0,done:false};
 let ALL=[];const SCN=()=>S.view==='dlg'?DLG:STORY;
-el.innerHTML=TPL;if(S.proj)el.classList.add('proj');el.classList.add('app');el.querySelector('.msub').textContent=CFG.lvl+' · '+CFG.mod+' · Story '+SN;el.querySelector('.mback').onclick=()=>{api.pause();LX.back()};
+el.innerHTML=TPL;if(S.proj)el.classList.add('proj');if(S.wide)el.classList.add('wide');el.classList.add('app');el.querySelector('.msub').textContent=CFG.lvl+' · '+CFG.mod+' · Story '+SN;el.querySelector('.mback').onclick=()=>{api.pause();LX.back()};
 const $=s=>el.querySelector(s),$$=s=>el.querySelectorAll(s),stage=$('.stage'),zoom=$('.zoom'),zimg=$('.zoom img'),txt=$('.txt');
 const imgOn=()=>S.img&&S.view!=='dlg';/* DLG-SIN-IMAGEN-V1 (27-nov): los diálogos van sin imagen */
 const effLay=()=>S.lay==='subs'&&!imgOn()?'tele':S.lay;
@@ -64,10 +75,10 @@ const isVeiled=()=>S.look&&S.view==='story'&&ALL[S.cur]&&!S.revealed.has(ALL[S.c
 const need=a=>Math.max(1200,(S.text==='es'?a.q.es:a.q.en).split(/\s+/).length*220);
 function fitCv(){const cv=$('.cv');if(!S.proj){cv.style.width=cv.style.height='';return}const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const W=Math.min(w,h*1.5);cv.style.width=W+'px';cv.style.height=(W/1.5)+'px'}
 new ResizeObserver(()=>fitCv()).observe(stage);
-function applyShot(){const a=ALL[S.cur];if(!a)return;const sh=isVeiled()?{x:50,y:50,z:1}:Object.assign({},shotOf(SCN()[a.pi].sc,a.si));if(S.proj)sh.z=1+(sh.z-1)*.35;zoom.style.transformOrigin=sh.x+'% '+sh.y+'%';zoom.style.transform='scale('+sh.z+')'}
+function applyShot(){const a=ALL[S.cur];if(!a)return;const sh=isVeiled()?{x:50,y:50,z:1}:Object.assign({},shotOf(SCN()[a.pi].sc,a.si));const cl=(v,z)=>Math.min(0,Math.max(100-100*z,50-z*v));zoom.style.transformOrigin='0 0';zoom.style.transform='translate('+cl(sh.x,sh.z).toFixed(2)+'%,'+cl(sh.y,sh.z).toFixed(2)+'%) scale('+sh.z+')'}
 function setStage(pi){if(S.view==='dlg')return;const p=SCN()[pi];const src=srcOf(p.sc.img,el.clientWidth<700);
 if(src===S.imgSrc)return applyShot();const first=!S.imgSrc;S.imgSrc=src;if(first){zimg.src=src;return applyShot()}
-zoom.classList.add('fade');setTimeout(()=>{zimg.src=src;zoom.style.transition='none';zoom.style.transform='scale(1)';void zoom.offsetWidth;zoom.style.transition='';zoom.classList.remove('fade');requestAnimationFrame(applyShot)},230)}
+zoom.classList.add('fade');setTimeout(()=>{zimg.src=src;zoom.style.transition='none';zoom.style.transformOrigin='0 0';zoom.style.transform='translate(0,0) scale(1)';void zoom.offsetWidth;zoom.style.transition='';zoom.classList.remove('fade');requestAnimationFrame(applyShot)},230)}
 function go(g,from){g=Math.max(0,Math.min(ALL.length-1,g));const now=Date.now();if(from!=='init'&&from!=='play')S.lastAct=now;
 const pa=ALL[S.cur];if(from!=='init'&&S.enter!=null&&pa&&now-S.enter>=need(pa))S.read.add(K(S.cur));
 S.cur=g;const a=ALL[g];if(S.playing&&S.m2==='read'&&isVeiled())S.revealed.add(a.pi);
@@ -85,7 +96,7 @@ $('.st').textContent=S.playing?(S.m2==='read'?'👁 Leyendo · '+S.wpm+' pal/min
 $$('.bar i').forEach(i=>{const k=+i.dataset.g;i.classList.toggle('now',k===S.cur);i.classList.toggle('rd',k!==S.cur&&(S.read.has(K(k))||S.heard.has(K(k))))});
 let c=0;ALL.forEach((x,k)=>{if(S.read.has(K(k))||S.heard.has(K(k)))c++});$('.rdc').textContent='✓ '+c+'/'+ALL.length+' · 🔁 '+Math.min(3,S.passes)+'/3'}
 function updBtns(){$('.pp i').textContent=S.playing?'⏸':'▶';$('.mode i').textContent=S.m2==='read'?'👁':'🎧';$('.mode span').textContent=S.m2==='read'?'Leer':'Escuchar';
-$('.lang span').textContent={both:'EN+ES',en:'EN',es:'ES'}[S.text];$('.vv').textContent=S.voice;$('.spi').textContent=(S.m2==='read'?S.wpm>100:S.rate>1)?'🐇':'🐢';$('.spv').textContent=S.m2==='read'?S.wpm+' pal/min':S.rate+'×';
+$('.lang span').textContent={both:'EN+ES',en:'EN',es:'ES'}[S.text];$$('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.rate));$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.voice));
 $$('.lays button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lay));$('.dlgl').textContent=S.view==='dlg'?'Ver la story':'Ver diálogo';
 const fs=el.classList.contains('fs');$('.pjl').textContent=fs?'Salir de pantalla completa':'Pantalla completa';
 $('[data-a="look"]').classList.toggle('on',S.look);$('[data-a="full"]').classList.toggle('on',el.classList.contains('isfull'));$('[data-a="img"]').classList.toggle('on',S.img);$('[data-a="done"]').classList.toggle('on',S.done);$('.donel').textContent=S.done?'Lectura marcada':'Terminé · '+Math.min(3,S.passes)+'/3';updSeek()}
@@ -110,13 +121,14 @@ function hideEnd(){$('.endov').classList.remove('show')}
 function markDone(){if(S.passes<3){hideEnd();const P=S.passes;$('.gsh .pips').innerHTML=[0,1,2].map(i=>`<i class="${i<P?'ok':''}">${i<P?'✓':i+1}</i>`).join('');$('.gsh .gt').textContent='Para marcar que terminaste, reproduce la story completa 3 veces. Llevas '+P+' de 3: te '+(3-P===1?'falta 1 vuelta.':'faltan '+(3-P)+' vueltas.');return openP('.gsh')}S.done=true;LX.done(S.secs);closeAll();updBtns();toast('✅ Lectura registrada');hideEnd()}
 function endAction(){if(S.view!=='story'){hideEnd();return ACT.dlg()}if(S.passes>=3)return markDone();hideEnd();S.cur=0;startFrom(0,ALL.length)}
 const anyOpen=()=>!!el.querySelector('.tray.show,.sheet.show,.endov.show');
-function wake(){el.classList.remove('calm');clearTimeout(S.calmT);if((S.playing||S.proj)&&!anyOpen())S.calmT=setTimeout(()=>{if((S.playing||S.proj)&&!anyOpen())el.classList.add('calm')},S.proj?2600:3200)}
+function calmOK(){return (S.playing||(S.proj&&!(S.wide&&!el.classList.contains('fs'))))&&!anyOpen()}
+function wake(){el.classList.remove('calm');clearTimeout(S.calmT);if(calmOK())S.calmT=setTimeout(()=>{if(calmOK())el.classList.add('calm')},S.proj?2600:3200)}
 function openP(sel){closeAll(true);const p=$(sel);if(sel==='.dsh')p.querySelector('.sb').innerHTML=LX.datosHTML(S.view);
 if(sel==='.vsh'){p.querySelector('.sb').innerHTML=(CFG.gloss||[]).map(g=>[g.w,g.es]).map(([w,m])=>`<div class="vrow"><span class="w">${w}</span><span class="m">${m}</span><button data-w="${w}">🔊</button></div>`).join('');p.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w,null,S))}
 p.classList.add('show');$('.scrim').classList.add('show');wake()}
 function closeAll(keep){$$('.tray,.sheet').forEach(x=>x.classList.remove('show'));$('.scrim').classList.remove('show');if(!keep)wake()}
 function toggleFS(){const on=!el.classList.contains('fs');if(on){if(!S.fixed&&window.innerWidth>=700){S.proj=true;el.classList.add('proj')}el.classList.add('fs');setFocus();try{el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}}
-else{el.classList.remove('fs');if(!S.fixed){S.proj=false;el.classList.remove('proj','calm')}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+else{el.classList.remove('fs');if(!S.fixed&&!S.wide){S.proj=false;el.classList.remove('proj','calm')}else el.classList.remove('calm');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 closeAll();setTimeout(()=>{fitCv();S.imgSrc='';setStage(ALL[S.cur].pi);go(S.cur,'nav')},80);updBtns();wake()}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&el.classList.contains('fs'))toggleFS()});
 const cycMode=()=>{const w=S.playing;if(w)pause();S.m2=S.m2==='listen'?'read':'listen';updBtns();toast(S.m2==='read'?'👁 Leer: sin audio, el texto avanza a tu ritmo':'🎧 Escuchar: el audio guía la lectura');if(w)togglePlay()};
@@ -138,10 +150,15 @@ voice:()=>{S.voice=S.voice==='US'?'UK':'US';updBtns()},speed:()=>{if(S.m2==='rea
 dlg:()=>{pause();S.view=S.view==='dlg'?'story':'dlg';S.cur=0;closeAll();render();updBtns()},done:()=>markDone(),
 img:()=>{S.img=!S.img;closeAll();render();updBtns()},tuto:()=>{closeAll();if(window.JEC_TUTO)JEC_TUTO.show()},am:()=>font(-1),ap:()=>font(1),proj:toggleFS};
 $$('.tb').forEach(b=>b.onclick=()=>ACT[b.dataset.a]());$$('.lays button').forEach(b=>b.onclick=()=>{closeAll();setLay(b.dataset.l)});
+function setAudio(k,v){if(k==='rate'){S.rate=v;S.wpm=Math.round(100*v)}else S.voice=v;saveAud(S);updBtns();
+ if(k==='voice'){const pv=pickVoice(v);toast(pv?(v==='UK'?'🇬🇧 Acento británico':'🇺🇸 Acento americano'):'Este equipo no tiene voz '+(v==='UK'?'británica':'americana')+'; se usa la que tiene')}else toast('Velocidad '+v+'×');
+ if(S.playing)jump(S.cur,'nav');else if(S.m2==='listen'&&ALL[S.cur])sayOne(S.cur)}
+$$('[data-r]').forEach(b=>b.onclick=()=>setAudio('rate',+b.dataset.r));$$('[data-v]').forEach(b=>b.onclick=()=>setAudio('voice',b.dataset.v));
 function setFocus(){FOCUS=api;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('kbd',s===el))}
 el.addEventListener('pointerdown',()=>{setFocus();wake()});el.addEventListener('pointermove',()=>{if(S.proj)wake()});
 setInterval(()=>{const a=ALL[S.cur];if(S.enter!=null&&a&&!isVeiled()&&(S.playing||Date.now()-S.lastAct<8000)&&Date.now()-S.enter>=need(a)&&!S.read.has(K(S.cur))){S.read.add(K(S.cur));updSeek()}},500);
-const api={el,pause,simPass(){S.passes++;updBtns();toast(S.passes>=3?'🎉 ¡3 vueltas! Ya puedes marcar que terminaste':'🔁 Vuelta '+S.passes+' de 3 (simulada)')},key(e){const k=e.key,m={' ':togglePlay,k:togglePlay,ArrowRight:next,PageDown:next,ArrowLeft:prev,PageUp:prev,ArrowDown:nextScene,ArrowUp:prevScene,l:cycMode,e:cycLang,t:cycLay,d:()=>openP('.dsh'),v:()=>openP('.vsh'),'+':()=>font(1),'=':()=>font(1),'-':()=>font(-1),f:toggleFS,p:toggleFS,'?':()=>openP('.ksh'),Escape:()=>{if(anyOpen()){closeAll();hideEnd()}else if(el.classList.contains('fs'))toggleFS()}};
+function setWide(on){if(on===S.wide)return;S.wide=on;el.classList.toggle('wide',on);if(!el.classList.contains('fs')&&!S.fixed){S.proj=on;el.classList.toggle('proj',on);el.classList.remove('calm')}S.imgSrc='';fitCv();if(ALL[S.cur])setStage(ALL[S.cur].pi);wake()}
+const api={el,pause,setWide,simPass(){S.passes++;updBtns();toast(S.passes>=3?'🎉 ¡3 vueltas! Ya puedes marcar que terminaste':'🔁 Vuelta '+S.passes+' de 3 (simulada)')},key(e){const k=e.key,m={' ':togglePlay,k:togglePlay,ArrowRight:next,PageDown:next,ArrowLeft:prev,PageUp:prev,ArrowDown:nextScene,ArrowUp:prevScene,l:cycMode,e:cycLang,t:cycLay,d:()=>openP('.dsh'),v:()=>openP('.vsh'),'+':()=>font(1),'=':()=>font(1),'-':()=>font(-1),f:toggleFS,p:toggleFS,'?':()=>openP('.ksh'),Escape:()=>{if(anyOpen()){closeAll();hideEnd()}else if(el.classList.contains('fs'))toggleFS()}};
 const f=m[k.length===1?k.toLowerCase():k];if(!f)return;e.preventDefault();wake();f()},
 tick(){if(!(S.playing||(S.lastAct&&Date.now()-S.lastAct<180000)))return;S.secs++;$('.rt').textContent=Math.floor(S.secs/60)+':'+String(S.secs%60).padStart(2,'0');$('.rf').setAttribute('stroke-dashoffset',(88*(1-Math.min(1,S.secs/600))).toFixed(1))}};
 render();updBtns();return api}
@@ -151,16 +168,17 @@ function pickStory(n){SN=+n;const d=CFG.data[SN];D={t:d.sTitle,te:d.sTitleEs,dt:
  const sh=CFG.shots[SN]||{},sp=sh.paras||{};
  STORY=d.paras.map((p,i)=>({pairs:p.map(([en,es])=>({en,es})),sc:sp[i]||{img:'p'+(i+1),b:[],s:[]}}));
  DLG=[{pairs:d.dlg.map(([sp2,en,es])=>({sp:sp2,en,es})),sc:sh.dlg||{img:'dlg',b:[],s:[]}}];
- if(CUR)CUR.pause();app.innerHTML='<div class="screen"></div>';CUR=build(app.firstChild,{lay:'tele'});FOCUS=CUR;
+ if(CUR)CUR.pause();app.innerHTML='<div class="screen"></div>';app.classList.toggle('wide',WIDE());app.classList.remove('pickw');CUR=build(app.firstChild,{lay:'tele',wide:WIDE()});FOCUS=CUR;
  try{if(window.JUCUM_CONNECT&&JUCUM_CONNECT.setActivePart)JUCUM_CONNECT.setActivePart(SN)}catch(e){}
  try{history.replaceState(null,'','#s'+SN)}catch(e){}
  ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'].forEach(k=>{new Image().src=srcOf(k,app.clientWidth<700)})}
 function isDone(n){if(cloudDone[n])return true;try{return localStorage.getItem(PKEY(n)+'_d')==='1'}catch(e){return false}}
 function showPick(){if(CUR){CUR.pause();CUR=null}FOCUS=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
- const ks=Object.keys(CFG.data);const old=SN;
+ const ks=Object.keys(CFG.data);const old=SN;app.classList.remove('wide');app.classList.toggle('pickw',window.innerWidth>=1000);
  app.innerHTML='<div class="pick"><div class="ph"><small>'+CFG.lvl+' · '+CFG.mod+'</small><b>📖 Elige tu lectura</b><span>¿Qué Story + Diálogo vas a leer? Tu elección se registra para tu seguimiento.</span></div><div class="pl">'+
  ks.map(n=>{SN=+n;const d=CFG.data[n];return '<button class="pc" data-n="'+n+'"><img alt="" src="'+srcOf('p1',true)+'"><div><b>Story '+n+' · '+d.sTitle+'</b><span>'+d.sTitleEs+' · 💬 '+d.dTitle+'</span><em class="'+(isDone(n)?'ok':'')+'">'+(isDone(n)?'✓ Leída':'🎧 3 vueltas para terminar')+'</em></div></button>'}).join('')+'</div></div>';
  SN=old;app.querySelectorAll('.pc').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(window.JEC_TUTO)JEC_TUTO.first(()=>pickStory(n));else pickStory(n)})}
+let RZ=0;window.addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{const w=WIDE();if(CUR){app.classList.toggle('wide',w);if(CUR.setWide)CUR.setWide(w)}else app.classList.toggle('pickw',window.innerWidth>=1000)},150)});
 document.addEventListener('keydown',e=>{if(!FOCUS||e.ctrlKey||e.metaKey||e.altKey)return;FOCUS.key(e)});
 setInterval(()=>{if(CUR)CUR.tick()},1000);
 (function seed(k){const api=window.JUCUM_CONNECT;if(!api||!api.getCompletedParts){if(k<20)setTimeout(()=>seed(k+1),700);return}

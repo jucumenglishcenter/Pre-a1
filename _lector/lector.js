@@ -23,6 +23,11 @@ const LX={
 };
 const shotOf=(sc,si)=>{const s=sc.s[si];if(!s||s[0]==='g')return{x:50,y:50,z:1};const b=sc.b[s[1]];return{x:b[0],y:b[1],z:s[0]==='f'?2.1:1.7}};
 const pairHTML=q=>`${q.sp?`<span class="sp">${q.sp}</span>`:''}<span class="en">${q.en}</span><span class="es">${q.es}</span>`;
+/* DLG-CHAT-V1 (4-dic): los diálogos se ven como chat (burbujas izquierda/derecha con la cara de cada personaje) */
+const LXDIR=(()=>{try{return document.currentScript.src.replace(/[^\/]*$/,'')}catch(e){return '../_lector/'}})();
+const SPC={Leo:'#2E7D32',Lara:'#D81B60',Ravi:'#E65100',Mia:'#1565C0',Nico:'#C62828',Ana:'#A67C00',Sam:'#6D4C41',Dev:'#546E7A','Miss Rosa':'#5E35B1','Don Pepe':'#795548','Miss Pilar':'#00838F',Beto:'#2E7D32'};
+const SPPAL=['#00897B','#7B1FA2','#C2185B','#455A64','#6D4C41','#EF6C00'];
+const spCol=n=>SPC[n]||SPPAL[[...(n||'?')].reduce((a,c)=>a+c.charCodeAt(0),0)%SPPAL.length];
 let CURSAY=null,PLAYING=null,FOCUS=null;
 function stopSay(){if(CURSAY){CURSAY();CURSAY=null}try{speechSynthesis.cancel()}catch(e){}}
 /* V2 · AUDIO (3-dic): velocidad 0.5× a 1.25× y acento US/UK con voz elegida de verdad; se recuerda en el equipo */
@@ -54,19 +59,24 @@ const TPL=`<div class="mhead"><button class="mback">‹</button><div class="mh-i
 <div class="endov"><div class="ec"><div style="font-size:34px">📖</div><b>¡Llegaste al final!</b><p class="es2"></p><button class="emk">✅ Marcar que terminé de leer</button><button class="s erst">↺ Volver al inicio</button><button class="s ecl">Seguir aquí</button></div></div>
 <div class="toast"></div>`;
 function build(el,o){
-const S={passes:LX.passes(),pass:new Set(),view:'story',lay:o.lay,text:'both',m2:'listen',wpm:Math.round(100*(AUD.rate||0.5)),rate:AUD.rate||0.5,voice:AUD.voice==='UK'?'UK':'US',rs:17,cur:0,playing:false,gi:0,end:0,tmr:0,read:new Set(),heard:new Set(),enter:null,lastAct:0,secs:0,look:false,revealed:new Set(),imgSrc:'',proj:!!o.proj||!!o.wide,fixed:!!o.proj,wide:!!o.wide,lock:0,img:(CFG.shots[SN]||{}).ready!==false,swiped:false,calmT:0,done:false};
+const S={passes:LX.passes(),pass:new Set(),view:'story',lay:o.lay,text:'both',m2:'listen',wpm:Math.round(100*(AUD.rate||0.5)),rate:AUD.rate||0.5,voice:AUD.voice==='UK'?'UK':'US',rs:17,cur:0,playing:false,gi:0,end:0,tmr:0,read:new Set(),heard:new Set(),enter:null,lastAct:0,secs:0,look:false,revealed:new Set(),imgSrc:'',proj:!!o.proj||!!o.wide,fixed:!!o.proj,wide:!!o.wide,lock:0,img:(CFG.shots[SN]||{}).ready!==false,swiped:false,calmT:0,done:false,dmax:0};
 let ALL=[];const SCN=()=>S.view==='dlg'?DLG:STORY;
 el.innerHTML=TPL;if(S.proj)el.classList.add('proj');if(S.wide)el.classList.add('wide');el.classList.add('app');el.querySelector('.msub').textContent=CFG.lvl+' · '+CFG.mod+' · Story '+SN;el.querySelector('.mback').onclick=()=>{api.pause();LX.back()};
 const $=s=>el.querySelector(s),$$=s=>el.querySelectorAll(s),stage=$('.stage'),zoom=$('.zoom'),zimg=$('.zoom img'),txt=$('.txt');
 const imgOn=()=>S.img&&S.view!=='dlg';/* DLG-SIN-IMAGEN-V1 (27-nov): los diálogos van sin imagen */
 const effLay=()=>S.lay==='subs'&&!imgOn()?'tele':S.lay;
+const dRight=()=>{const o=[];DLG[0].pairs.forEach(q=>{if(q.sp&&!o.includes(q.sp))o.push(q.sp)});return o[1]};
+const DEFAV={Leo:'leo',Lara:'lara',Ravi:'ravi',Mia:'mia',Nico:'nico',Ana:'ana',Sam:'sam',Dev:'dev','Miss Rosa':'rosa','Don Pepe':'pepe'};
+const avH=n=>{const k=(D.dav&&Object.keys(D.dav).length?D.dav:DEFAV)[n];return k?`<span class="dav" style="background-image:url(${LXDIR}av/${k}.webp)"></span>`:`<span class="dav ini">${(n||'?').charAt(0)}</span>`};
+const bubH=(q,g,R,cls,rev)=>`<div class="${cls} dq ${q.sp===R?'r':'l'}${rev&&g>S.dmax?' fut':''}" data-g="${g}" style="--sc:${spCol(q.sp)}">${avH(q.sp)}<div class="bub">${pairHTML(q)}</div></div>`;
 const K=g=>S.view+':'+g;
 const toast=m=>{const t=$('.toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)};
 function render(){ALL=[];SCN().forEach((p,pi)=>p.pairs.forEach((q,si)=>ALL.push({pi,si,q})));const L=effLay();el.dataset.lay=L;el.dataset.text=S.text;el.dataset.img=imgOn()?'on':'off';
 const idx=(pi,si)=>ALL.findIndex(a=>a.pi===pi&&a.si===si);
-if(L==='tele'){let h='',last=-1;ALL.forEach((a,g)=>{if(a.pi!==last){last=a.pi;h+=`<div class="tdiv">${S.view==='dlg'?'💬 Diálogo':'Escena '+(a.pi+1)}</div>`}h+=`<div class="tq" data-g="${g}">${pairHTML(a.q)}</div>`});txt.innerHTML=h;txt.querySelectorAll('.tq').forEach(t=>t.onclick=()=>tapLine(+t.dataset.g))}
+const DG=S.view==='dlg',RR=DG?dRight():null;txt.classList.toggle('chatv',DG&&L==='tele');
+if(L==='tele'){let h='',last=-1;ALL.forEach((a,g)=>{if(a.pi!==last){last=a.pi;h+=`<div class="tdiv">${S.view==='dlg'?'💬 Diálogo':'Escena '+(a.pi+1)}</div>`}h+=DG?bubH(a.q,g,RR,'tq',1):`<div class="tq" data-g="${g}">${pairHTML(a.q)}</div>`});txt.innerHTML=h;txt.querySelectorAll('.tq').forEach(t=>t.onclick=()=>tapLine(+t.dataset.g))}
 else txt.innerHTML=L==='cards'?'<div class="card"></div>':'';
-$('.full').innerHTML=SCN().map((p,pi)=>`<div class="fp">${imgOn()?`<img class="th" src="${srcOf(p.sc.img,1)}" alt="">`:''}<div class="tdiv">${S.view==='dlg'?'💬 Diálogo':'Escena '+(pi+1)}</div>${p.pairs.map((q,si)=>`<div class="fq" data-g="${idx(pi,si)}">${pairHTML(q)}</div>`).join('')}</div>`).join('');
+$('.full').innerHTML=SCN().map((p,pi)=>`<div class="fp">${imgOn()?`<img class="th" src="${srcOf(p.sc.img,1)}" alt="">`:''}<div class="tdiv">${S.view==='dlg'?'💬 Diálogo':'Escena '+(pi+1)}</div>${p.pairs.map((q,si)=>DG?bubH(q,idx(pi,si),RR,'fq',0):`<div class="fq" data-g="${idx(pi,si)}">${pairHTML(q)}</div>`).join('')}</div>`).join('');
 $$('.full .fq').forEach(t=>t.onclick=()=>tapLine(+t.dataset.g));
 $('.bar').innerHTML=SCN().map((p,pi)=>`<span class="sg">${p.pairs.map((q,si)=>`<i data-g="${idx(pi,si)}"></i>`).join('')}</span>`).join('');
 $$('.bar i').forEach(i=>i.onclick=e=>{e.stopPropagation();jump(+i.dataset.g,'nav')});
@@ -81,7 +91,7 @@ if(src===S.imgSrc)return applyShot();const first=!S.imgSrc;S.imgSrc=src;if(first
 zoom.classList.add('fade');setTimeout(()=>{zimg.src=src;zoom.style.transition='none';zoom.style.transformOrigin='0 0';zoom.style.transform='translate(0,0) scale(1)';void zoom.offsetWidth;zoom.style.transition='';zoom.classList.remove('fade');requestAnimationFrame(applyShot)},230)}
 function go(g,from){g=Math.max(0,Math.min(ALL.length-1,g));const now=Date.now();if(from!=='init'&&from!=='play')S.lastAct=now;
 const pa=ALL[S.cur];if(from!=='init'&&S.enter!=null&&pa&&now-S.enter>=need(pa))S.read.add(K(S.cur));
-S.cur=g;const a=ALL[g];if(S.playing&&S.m2==='read'&&isVeiled())S.revealed.add(a.pi);
+S.cur=g;const a=ALL[g];if(S.view==='dlg'&&g>S.dmax){S.dmax=g;$$('.tq.dq').forEach(t=>{const k=+t.dataset.g,f=k>S.dmax;if(t.classList.contains('fut')&&!f){t.classList.add('pop')}t.classList.toggle('fut',f)})}if(S.playing&&S.m2==='read'&&isVeiled())S.revealed.add(a.pi);
 el.classList.toggle('veiled',!!isVeiled());S.enter=(from==='init'||isVeiled())?null:now;
 setStage(a.pi);$('.chip.sc').textContent=S.view==='dlg'?'💬 Diálogo':'Escena '+(a.pi+1)+' de '+SCN().length;const L=effLay();
 if(L==='tele'){$$('.tq').forEach(t=>{const k=+t.dataset.g;t.classList.toggle('cur',k===g);t.classList.toggle('near',Math.abs(k-g)===1)});if(from!=='scroll'){const t=txt.querySelector(`.tq[data-g="${g}"]`);if(t){S.lock=now+800;txt.scrollTo({top:t.offsetTop-txt.clientHeight*.4+t.offsetHeight/2,behavior:from==='init'?'auto':'smooth'})}}}
@@ -164,7 +174,7 @@ tick(){if(!(S.playing||(S.lastAct&&Date.now()-S.lastAct<180000)))return;S.secs++
 render();updBtns();return api}
 
 const app=document.getElementById('app');
-function pickStory(n){SN=+n;const d=CFG.data[SN];D={t:d.sTitle,te:d.sTitleEs,dt:d.dTitle,dte:d.dTitleEs,datos:d.datos||[],paras:d.paras,lit:d.lit||[],dlit:d.dlit||{}};
+function pickStory(n){SN=+n;const d=CFG.data[SN];D={t:d.sTitle,te:d.sTitleEs,dt:d.dTitle,dte:d.dTitleEs,datos:d.datos||[],paras:d.paras,lit:d.lit||[],dlit:d.dlit||{},dav:d.dav||{}};
  const sh=CFG.shots[SN]||{},sp=sh.paras||{};
  STORY=d.paras.map((p,i)=>({pairs:p.map(([en,es])=>({en,es})),sc:sp[i]||{img:'p'+(i+1),b:[],s:[]}}));
  DLG=[{pairs:d.dlg.map(([sp2,en,es])=>({sp:sp2,en,es})),sc:sh.dlg||{img:'dlg',b:[],s:[]}}];

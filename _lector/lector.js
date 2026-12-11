@@ -1,4 +1,4 @@
-/* LECTOR DE STORIES · STORY-LECTOR-V2 (3-dic-2026): vista de computadora lado a lado + zoom centrado + velocidad 0.5× (inicial) y acento US/UK. V1 (24-nov-2026). Formato aprobado el 23-oct («plantilla story/Formato Story con imagenes v1.md»).
+/* LECTOR DE STORIES · STORY-LECTOR-V2 (3-dic-2026) + AUDIO-MP3-V1b (10-dic-2026, voces ElevenLabs por oración, un reproductor desbloqueado): vista de computadora lado a lado + zoom centrado + velocidad 0.5× (inicial) y acento US/UK. V1 (24-nov-2026). Formato aprobado el 23-oct («plantilla story/Formato Story con imagenes v1.md»).
  * Cada story.html define window.LECTOR = {lvl, mod, img:'story-img/', data:STORYDATA, gloss:GLOSS, shots:{n:{paras:{i:{img,b,s}}, dlg:{img,b,s}}}} y carga este archivo.
  * Enganches con la plataforma (iguales al lector anterior): JUCUM_CONNECT.setActivePart(n) al elegir · savePart(n,100,0) + evento 'jucum:done' al terminar · getCompletedParts para los ✓. */
 (function(){
@@ -38,8 +38,26 @@ loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}ca
 const GOOD=/natural|neural|online|google|samantha|ava|allison|aria|jenny|guy|daniel|serena|libby|sonia|ryan|kate|arthur|martha/i;
 function pickVoice(acc){if(!VOICES.length)loadVoices();const L=acc==='UK'?'en-gb':'en-us';const vs=VOICES.filter(v=>(v.lang||'').replace('_','-').toLowerCase().startsWith(L));
  if(!vs.length)return null;return vs.slice().sort((a,b)=>(GOOD.test(b.name)?1:0)-(GOOD.test(a.name)?1:0)||(b.localService?0:1)-(a.localService?0:1))[0]}
-function say(text,onend,o){stopSay();let done=false;const t=setTimeout(()=>fin(),text.split(/\s+/).length*650/(o.rate||1)+2500);function fin(){if(done)return;done=true;clearTimeout(t);onend&&onend()}
-CURSAY=()=>{done=true;clearTimeout(t)};try{const u=new SpeechSynthesisUtterance(text);u.lang=o.voice==='UK'?'en-GB':'en-US';const pv=pickVoice(o.voice);if(pv)u.voice=pv;u.rate=o.rate||1;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}}
+/* AUDIO-MP3-V1 (10-dic-2026): voces grabadas (ElevenLabs) por oración en <módulo>/audio/{us,uk}/<clave>.mp3, listadas en audio/index.json con su texto.
+ * Si el audio no existe o el texto cambió, se usa la voz del dispositivo como antes. La velocidad 0.5×–1.25× y el acento US/UK siguen igual. */
+let AUDX=null;try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{AUDX=j}).catch(()=>{})}catch(e){}
+const AKY=(view,pi,si)=>'s'+SN+'-'+(view==='dlg'?'d'+String(si+1).padStart(2,'0'):'p'+String(pi+1).padStart(2,'0')+'-'+(si+1));
+function mp3For(key,text,acc){if(!AUDX||!key||!AUDX.text||AUDX.text[key]!==text)return null;const A=acc==='UK'?'UK':'US';return (AUDX[A]||[]).indexOf(key)>=0?'audio/'+A.toLowerCase()+'/'+key+'.mp3?v='+(AUDX.v||1):null}
+/* AUDIO-MP3-V1b: un solo reproductor que se "desbloquea" con el primer toque (iPhone/Android y Chrome no dejan tocar audios nuevos desde un temporizador) + aviso de qué voz suena */
+let AEL=null;const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function aEl(){if(!AEL){try{AEL=new Audio();AEL.preload='auto';AEL.preservesPitch=true;AEL.mozPreservesPitch=true;AEL.webkitPreservesPitch=true}catch(e){AEL=null}}return AEL}
+function unlockA(){const a=aEl();if(!a||a.__u)return;a.__u=1;try{a.muted=true;a.src=SIL;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){a.muted=false}}
+['pointerdown','touchstart','keydown','click'].forEach(ev=>document.addEventListener(ev,unlockA,{capture:true,passive:true}));
+function vSrc(rec,why){try{let v=document.querySelector('.vsrc');if(!v){v=document.createElement('span');v.className='vsrc';v.style.cssText='position:fixed;top:8px;right:10px;z-index:9999;font:800 11px/1.5 Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:12px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.12)';document.body.appendChild(v)}
+v.textContent=rec?'🎙️ Voz grabada':'📱 Voz del dispositivo'+(why?' · '+why:'');v.style.background=rec?'#E8F5E9':'#FFF3E0';v.style.color=rec?'#2E7D32':'#E65100'}catch(e){}}
+function say(text,onend,o,key){stopSay();let done=false;let t=setTimeout(()=>fin(),text.split(/\s+/).length*650/(o.rate||1)+2500);function fin(){if(done)return;done=true;clearTimeout(t);onend&&onend()}
+function tts(why){vSrc(false,why);try{const u=new SpeechSynthesisUtterance(text);u.lang=o.voice==='UK'?'en-GB':'en-US';const pv=pickVoice(o.voice);if(pv)u.voice=pv;u.rate=o.rate||1;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}}
+const src=mp3For(key,text,o.voice);const au=src?aEl():null;CURSAY=()=>{done=true;clearTimeout(t);if(au){try{au.pause()}catch(e){}}};
+if(!src)return tts(key&&AUDX?'':'');
+let fb=false;const back=w=>{if(fb||done)return;fb=true;try{au.pause()}catch(e){}tts(w)};
+try{au.onloadedmetadata=()=>{if(done)return;au.playbackRate=o.rate||1;clearTimeout(t);t=setTimeout(()=>fin(),au.duration*1000/(o.rate||1)+3000)};
+au.onended=()=>{if(!fb)fin()};au.onerror=()=>back('no se pudo abrir el audio');au.muted=false;au.src=src;au.playbackRate=o.rate||1;au.defaultPlaybackRate=o.rate||1;
+const pr=au.play();vSrc(true);if(pr&&pr.catch)pr.catch(()=>back('el navegador bloqueó el audio'))}catch(e){back('error')}}
 const TPL=`<div class="mhead"><button class="mback">‹</button><div class="mh-info"><b class="tt"></b><span class="msub"></span></div><div class="ring"><svg width="26" height="26" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"></circle><circle class="rf" cx="17" cy="17" r="14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" transform="rotate(-90 17 17)"></circle></svg><div class="t"><span class="rt">0:00</span><small class="rdc"></small></div></div><button class="pexit">✕ Salir (Esc)</button></div>
 <div class="main"><div class="stage"><div class="cv"><div class="zoom"><img alt=""></div></div><span class="chip sc"></span><span class="chip tap">👆 Toca la imagen para leer</span><span class="chip kc">⌨ Teclado activo · ? atajos</span><div class="subt"></div></div>
 <div class="txtw"><div class="txt"></div><div class="fadeT"></div><div class="fadeB"></div><div class="veil"><b>👀 Mira la imagen</b><span>¿Qué está pasando? Imagínalo y luego toca la imagen para leer.</span><div class="vb"><button class="rv">📖 Ver el texto</button><button class="s ls">🎧 Escuchar primero</button></div></div></div></div>
@@ -116,11 +134,11 @@ function pause(){S.playing=false;clearTimeout(S.tmr);stopSay();$$('.timed').forE
 function endPass(){const ok=S.view==='story'&&S.m2==='listen'&&S.pass.size>=Math.ceil(ALL.length*.8);if(ok){S.passes++;LX.savePasses(S.passes);toast(S.passes>=3?'🎉 ¡3 vueltas! Ya puedes marcar que terminaste':'🔁 Vuelta '+S.passes+' de 3 completada')}S.pass=new Set();updBtns();showEnd()}
 function step(){if(!S.playing)return;if(S.gi>=S.end){S.playing=false;updBtns();wake();if(S.end>=ALL.length)endPass();return}
 go(S.gi,'play');const a=ALL[S.gi];const next=()=>{if(!S.playing)return;if(S.m2==='listen')S.heard.add(K(S.gi));S.pass.add(S.gi);S.gi++;S.tmr=setTimeout(step,S.m2==='listen'?350:0)};
-if(S.m2==='listen')return say(a.q.en,next,S);
+if(S.m2==='listen')return say(a.q.en,next,S,AKY(S.view,a.pi,a.si));
 const w=(S.text==='es'?a.q.es:a.q.en).split(/\s+/).length*(S.text==='both'?1.7:1);const ms=Math.max(2200,w/S.wpm*60000+700);markTimed(ms);S.tmr=setTimeout(next,ms)}
 function togglePlay(){if(S.playing)return pause();if(isVeiled()&&S.m2==='read'){S.revealed.add(ALL[S.cur].pi);go(S.cur,'nav')}startFrom($('.endov').classList.contains('show')?0:S.cur,ALL.length)}
 function jump(g,from){const w=S.playing;if(w){S.playing=false;clearTimeout(S.tmr);stopSay()}go(g,from);if(w)startFrom(S.cur,ALL.length);else updBtns()}
-function sayOne(g){if(S.playing)pause();say(ALL[g].q.en,()=>{S.heard.add(K(g));updSeek()},S)}
+function sayOne(g){if(S.playing)pause();say(ALL[g].q.en,()=>{S.heard.add(K(g));updSeek()},S,AKY(S.view,ALL[g].pi,ALL[g].si))}
 function tapLine(g){jump(g,'nav');if(!S.playing&&S.m2==='listen')sayOne(g)}
 function next(){if(S.cur>=ALL.length-1){if(S.playing)pause();return showEnd()}jump(S.cur+1,'next')}
 function prev(){hideEnd();jump(S.cur-1,'prev')}

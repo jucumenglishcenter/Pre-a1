@@ -1,0 +1,160 @@
+{
+  "module": "Connectors & Key Expressions",
+  "emoji": "🔗",
+  "level": "pre-a1",
+  "topics": [
+    "was/were",
+    "High-frequency past verbs (regular and irregular)",
+    "⭐ Repaso final"
+  ],
+  "activities": [
+    {
+      "id": "story",
+      "type": "story",
+      "name": "Stories y Diálogos · Connectors & Key Expressions",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/story.html"
+    },
+    {
+      "id": "reading",
+      "type": "reading",
+      "name": "Comprensión lectora · Connectors & Key Expressions",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/reading.html"
+    },
+    {
+      "id": "listening",
+      "type": "listening",
+      "name": "Comprensión auditiva · Connectors & Key Expressions",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/listening.html"
+    },
+    {
+      "id": "pre-was-were-sum",
+      "type": "summary",
+      "name": "Resumen · was/were",
+      "group": "T1 · was/were",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/gramatica/was-were.html",
+      "antes": [
+        "Nature, Food & Animals|sum-was-were"
+      ]
+    },
+    {
+      "id": "pre-was-were-fill",
+      "type": "grammar",
+      "name": "Fill in",
+      "group": "T1 · was/were",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/was-were/fill.html",
+      "antes": [
+        "Nature, Food & Animals|t2-fill"
+      ]
+    },
+    {
+      "id": "pre-was-were-id",
+      "type": "grammar",
+      "name": "Identification",
+      "group": "T1 · was/were",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/was-were/identify.html",
+      "antes": [
+        "Nature, Food & Animals|t2-id"
+      ]
+    },
+    {
+      "id": "pre-was-were-tr",
+      "type": "grammar",
+      "name": "Transform",
+      "group": "T1 · was/were",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/was-were/transform.html",
+      "antes": [
+        "Nature, Food & Animals|t2-tr"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-sum1",
+      "type": "summary",
+      "name": "Resumen · High-frequency past verbs (regular and irregular) (1/3)",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/gramatica/past-regular.html",
+      "antes": [
+        "Nature, Food & Animals|sum-past-regular"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-sum2",
+      "type": "summary",
+      "name": "Resumen · High-frequency past verbs (regular and irregular) (2/3)",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/gramatica/past-irregular-1.html",
+      "antes": [
+        "Feelings, States & Qualities|sum-past-irr-1"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-sum3",
+      "type": "summary",
+      "name": "Resumen · High-frequency past verbs (regular and irregular) (3/3)",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/gramatica/past-irregular-2.html",
+      "antes": [
+        "Feelings, States & Qualities|sum-past-irr-2"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-fill",
+      "type": "grammar",
+      "name": "Fill in",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/past-verbs/fill.html",
+      "antes": [
+        "Nature, Food & Animals|t1-fill",
+        "Feelings, States & Qualities|t1-fill",
+        "Feelings, States & Qualities|t2-fill"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-id",
+      "type": "grammar",
+      "name": "Identification",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/past-verbs/identify.html",
+      "antes": [
+        "Nature, Food & Animals|t1-id",
+        "Feelings, States & Qualities|t1-id",
+        "Feelings, States & Qualities|t2-id"
+      ]
+    },
+    {
+      "id": "pre-past-verbs-tr",
+      "type": "grammar",
+      "name": "Transform",
+      "group": "T2 · High-frequency past verbs (regular and irregular)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/past-verbs/transform.html",
+      "antes": [
+        "Nature, Food & Animals|t1-tr",
+        "Feelings, States & Qualities|t1-tr",
+        "Feelings, States & Qualities|t2-tr"
+      ]
+    },
+    {
+      "id": "pre-repaso-final-fill",
+      "type": "grammar",
+      "name": "Fill in",
+      "group": "⭐ Repaso final",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/repaso-final/fill.html"
+    },
+    {
+      "id": "pre-repaso-final-id",
+      "type": "grammar",
+      "name": "Identification",
+      "group": "⭐ Repaso final",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/repaso-final/identify.html"
+    },
+    {
+      "id": "pre-repaso-final-tr",
+      "type": "grammar",
+      "name": "Transform",
+      "group": "⭐ Repaso final",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m7/practicas/repaso-final/transform.html"
+    }
+  ]
+}

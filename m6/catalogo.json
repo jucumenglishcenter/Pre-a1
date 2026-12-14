@@ -3,8 +3,9 @@
   "emoji": "💛",
   "level": "pre-a1",
   "topics": [
-    "Past Simple irregular (went · came · had · got)",
-    "Past Simple irregular (made · gave · took)"
+    "Present continuous affirmative",
+    "Present continuous negatives and questions",
+    "can/can't (ability, Can you...?)"
   ],
   "activities": [
     {
@@ -38,69 +39,112 @@
       "quizTraducir": "https://quizlet.com/pe/1198333357/prea1-escritura-traducir-flash-cards/?i=b8u51&x=1jqt"
     },
     {
-      "id": "sum-past-irr-1",
+      "id": "pre-pc-affirmative-sum",
       "type": "summary",
-      "name": "Resumen · Pasado Irregular: went · came · had · got",
-      "group": "T1 · Pasado Irregular (went · came · had · got)",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/gramatica/t1-past-simple-irregular-1.html"
+      "name": "Resumen · Present continuous affirmative",
+      "group": "T1 · Present continuous affirmative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/gramatica/present-continuous-affirmative.html",
+      "antes": [
+        "Home, School & Objects|sum-pc-aff"
+      ]
     },
     {
-      "id": "t1-fill",
+      "id": "pre-pc-affirmative-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T1 · Pasado Irregular (went · came · had · got)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t1-past-simple-irregular-1/fill.html"
+      "group": "T1 · Present continuous affirmative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-affirmative/fill.html",
+      "antes": [
+        "Home, School & Objects|t2-fill"
+      ]
     },
     {
-      "id": "t1-id",
+      "id": "pre-pc-affirmative-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T1 · Pasado Irregular (went · came · had · got)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t1-past-simple-irregular-1/identify.html"
+      "group": "T1 · Present continuous affirmative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-affirmative/identify.html",
+      "antes": [
+        "Home, School & Objects|t2-id"
+      ]
     },
     {
-      "id": "t1-tr",
+      "id": "pre-pc-affirmative-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T1 · Pasado Irregular (went · came · had · got)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t1-past-simple-irregular-1/transform.html"
+      "group": "T1 · Present continuous affirmative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-affirmative/transform.html",
+      "antes": [
+        "Home, School & Objects|t2-tr"
+      ]
     },
     {
-      "id": "sum-past-irr-2",
+      "id": "pre-pc-negative-sum",
       "type": "summary",
-      "name": "Resumen · Pasado Irregular: made · gave · took",
-      "group": "T2 · Pasado Irregular (made · gave · took)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/gramatica/t2-past-simple-irregular-2.html"
+      "name": "Resumen · Present continuous negatives and questions",
+      "group": "T2 · Present continuous negatives and questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/gramatica/present-continuous-negative.html",
+      "antes": [
+        "Home, School & Objects|sum-pc-neg"
+      ]
     },
     {
-      "id": "t2-fill",
+      "id": "pre-pc-negative-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T2 · Pasado Irregular (made · gave · took)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t2-past-simple-irregular-2/fill.html"
+      "group": "T2 · Present continuous negatives and questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-negative/fill.html",
+      "antes": [
+        "Home, School & Objects|t3-fill"
+      ]
     },
     {
-      "id": "t2-id",
+      "id": "pre-pc-negative-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T2 · Pasado Irregular (made · gave · took)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t2-past-simple-irregular-2/identify.html"
+      "group": "T2 · Present continuous negatives and questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-negative/identify.html",
+      "antes": [
+        "Home, School & Objects|t3-id"
+      ]
     },
     {
-      "id": "t2-tr",
+      "id": "pre-pc-negative-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T2 · Pasado Irregular (made · gave · took)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/t2-past-simple-irregular-2/transform.html"
+      "group": "T2 · Present continuous negatives and questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/present-continuous-negative/transform.html",
+      "antes": [
+        "Home, School & Objects|t3-tr"
+      ]
     },
     {
-      "id": "ordenar",
+      "id": "pre-can-sum",
+      "type": "summary",
+      "name": "Resumen · can/can't (ability, Can you...?)",
+      "group": "T3 · can/can't (ability, Can you...?)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/gramatica/can.html"
+    },
+    {
+      "id": "pre-can-fill",
       "type": "grammar",
-      "name": "Ordena la oración",
-      "group": "🧩 Ordena la oración",
-      "location": "home",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/ordenar.html"
+      "name": "Fill in",
+      "group": "T3 · can/can't (ability, Can you...?)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/can/fill.html"
+    },
+    {
+      "id": "pre-can-id",
+      "type": "grammar",
+      "name": "Identification",
+      "group": "T3 · can/can't (ability, Can you...?)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/can/identify.html"
+    },
+    {
+      "id": "pre-can-tr",
+      "type": "grammar",
+      "name": "Transform",
+      "group": "T3 · can/can't (ability, Can you...?)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/can/transform.html"
     }
   ]
 }

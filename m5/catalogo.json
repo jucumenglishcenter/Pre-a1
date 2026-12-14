@@ -3,8 +3,8 @@
   "emoji": "🌿",
   "level": "pre-a1",
   "topics": [
-    "Past Simple Regular (-ed)",
-    "Past of to be (was/were)"
+    "Present simple yes/no questions and short answers",
+    "Present simple Wh- questions"
   ],
   "activities": [
     {
@@ -39,69 +39,84 @@
       "quizOrdenar": "https://quizlet.com/pe/1194814836/prea1-escritura-ordenar-flash-cards/?funnelUUID=df70f1a3-1352-4186-9f00-ed7b7ea9b7f5"
     },
     {
-      "id": "sum-past-regular",
+      "id": "pre-ps-yes-no-sum",
       "type": "summary",
-      "name": "Resumen · Pasado Simple Regular (-ed)",
-      "group": "T1 · Pasado Regular (-ed)",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/gramatica/t1-past-simple-regular.html"
+      "name": "Resumen · Present simple yes/no questions and short answers",
+      "group": "T1 · Present simple yes/no questions and short answers",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/gramatica/present-simple-yes-no.html",
+      "antes": [
+        "Essential Actions|sum-preguntas"
+      ]
     },
     {
-      "id": "t1-fill",
+      "id": "pre-ps-yes-no-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T1 · Pasado Regular (-ed)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t1-past-simple-regular/fill.html"
+      "group": "T1 · Present simple yes/no questions and short answers",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-yes-no/fill.html",
+      "antes": [
+        "Essential Actions|t3-fill"
+      ]
     },
     {
-      "id": "t1-id",
+      "id": "pre-ps-yes-no-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T1 · Pasado Regular (-ed)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t1-past-simple-regular/identify.html"
+      "group": "T1 · Present simple yes/no questions and short answers",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-yes-no/identify.html",
+      "antes": [
+        "Essential Actions|t3-id"
+      ]
     },
     {
-      "id": "t1-tr",
+      "id": "pre-ps-yes-no-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T1 · Pasado Regular (-ed)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t1-past-simple-regular/transform.html"
+      "group": "T1 · Present simple yes/no questions and short answers",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-yes-no/transform.html",
+      "antes": [
+        "Essential Actions|t3-tr"
+      ]
     },
     {
-      "id": "sum-was-were",
+      "id": "pre-ps-wh-sum",
       "type": "summary",
-      "name": "Resumen · Pasado de \"to be\": was / were",
-      "group": "T2 · Was y Were",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/gramatica/t2-was-were.html"
+      "name": "Resumen · Present simple Wh- questions",
+      "group": "T2 · Present simple Wh- questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/gramatica/present-simple-wh.html",
+      "antes": [
+        "Essential Actions|sum-wh"
+      ]
     },
     {
-      "id": "t2-fill",
+      "id": "pre-ps-wh-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T2 · Was y Were",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t2-was-were/fill.html"
+      "group": "T2 · Present simple Wh- questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-wh/fill.html",
+      "antes": [
+        "Essential Actions|t4-fill"
+      ]
     },
     {
-      "id": "t2-id",
+      "id": "pre-ps-wh-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T2 · Was y Were",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t2-was-were/identify.html"
+      "group": "T2 · Present simple Wh- questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-wh/identify.html",
+      "antes": [
+        "Essential Actions|t4-id"
+      ]
     },
     {
-      "id": "t2-tr",
+      "id": "pre-ps-wh-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T2 · Was y Were",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/t2-was-were/transform.html"
-    },
-    {
-      "id": "ordenar",
-      "type": "grammar",
-      "name": "Ordena la oración",
-      "group": "🧩 Ordena la oración",
-      "location": "home",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/ordenar.html"
+      "group": "T2 · Present simple Wh- questions",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m5/practicas/present-simple-wh/transform.html",
+      "antes": [
+        "Essential Actions|t4-tr"
+      ]
     }
   ]
 }

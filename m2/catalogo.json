@@ -3,19 +3,11 @@
   "emoji": "🏃",
   "level": "pre-a1",
   "topics": [
-    "Present Simple Afirmativo",
-    "Present Simple Negativo",
-    "Yes/No Questions",
-    "WH Questions"
+    "a/an with singular and plural nouns",
+    "this/that/these/those",
+    "Possessive 's"
   ],
   "activities": [
-    {
-      "id": "pre-examen",
-      "type": "summary",
-      "name": "🧭 Pre-examen diagnóstico (M1 + M2)",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/pre-examen.html"
-    },
     {
       "id": "story",
       "type": "story",
@@ -48,125 +40,104 @@
       "quizOrdenar": "https://quizlet.com/pe/1171994853/prea1-escritura-ordenar-flash-cards/?funnelUUID=c8804aaf-2887-4eb8-9ed7-cb1188cf7fa3"
     },
     {
-      "id": "sum-afirmativo",
+      "id": "pre-a-an-plurals-sum",
       "type": "summary",
-      "name": "Resumen · Present Simple Afirmativo",
-      "group": "T1 · Afirmativo",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/t1-affirmative.html"
+      "name": "Resumen · a/an with singular and plural nouns",
+      "group": "T1 · a/an with singular and plural nouns",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/a-an-plurals.html",
+      "antes": [
+        "Place, Time & Movement|sum-plurals",
+        "Place, Time & Movement|sum-articles"
+      ]
     },
     {
-      "id": "t1-fill",
+      "id": "pre-a-an-plurals-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T1 · Afirmativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t1-affirmative/fill.html"
+      "group": "T1 · a/an with singular and plural nouns",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/a-an-plurals/fill.html",
+      "antes": [
+        "Place, Time & Movement|t2-fill",
+        "Place, Time & Movement|t1-fill"
+      ]
     },
     {
-      "id": "t1-id",
+      "id": "pre-a-an-plurals-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T1 · Afirmativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t1-affirmative/identify.html"
+      "group": "T1 · a/an with singular and plural nouns",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/a-an-plurals/identify.html",
+      "antes": [
+        "Place, Time & Movement|t2-id",
+        "Place, Time & Movement|t1-id"
+      ]
     },
     {
-      "id": "t1-tr",
+      "id": "pre-a-an-plurals-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T1 · Afirmativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t1-affirmative/transform.html"
+      "group": "T1 · a/an with singular and plural nouns",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/a-an-plurals/transform.html",
+      "antes": [
+        "Place, Time & Movement|t2-tr",
+        "Place, Time & Movement|t1-tr"
+      ]
     },
     {
-      "id": "sum-negativo",
+      "id": "pre-this-that-sum",
       "type": "summary",
-      "name": "Resumen · Present Simple Negativo",
-      "group": "T2 · Negativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/t2-negative.html"
+      "name": "Resumen · this/that/these/those",
+      "group": "T2 · this/that/these/those",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/this-that.html"
     },
     {
-      "id": "t2-fill",
+      "id": "pre-this-that-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T2 · Negativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t2-negative/fill.html"
+      "group": "T2 · this/that/these/those",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/this-that/fill.html"
     },
     {
-      "id": "t2-id",
+      "id": "pre-this-that-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T2 · Negativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t2-negative/identify.html"
+      "group": "T2 · this/that/these/those",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/this-that/identify.html"
     },
     {
-      "id": "t2-tr",
+      "id": "pre-this-that-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T2 · Negativo",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t2-negative/transform.html"
+      "group": "T2 · this/that/these/those",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/this-that/transform.html"
     },
     {
-      "id": "sum-preguntas",
+      "id": "pre-possessive-s-sum",
       "type": "summary",
-      "name": "Resumen · Present Simple Preguntas (Yes/No)",
-      "group": "T3 · Yes/No",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/t3-yes-no-questions.html"
+      "name": "Resumen · Possessive 's",
+      "group": "T3 · Possessive 's",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/possessive-s.html"
     },
     {
-      "id": "t3-fill",
+      "id": "pre-possessive-s-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T3 · Yes/No",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t3-yes-no-questions/fill.html"
+      "group": "T3 · Possessive 's",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/possessive-s/fill.html"
     },
     {
-      "id": "t3-id",
+      "id": "pre-possessive-s-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T3 · Yes/No",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t3-yes-no-questions/identify.html"
+      "group": "T3 · Possessive 's",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/possessive-s/identify.html"
     },
     {
-      "id": "t3-tr",
+      "id": "pre-possessive-s-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T3 · Yes/No",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t3-yes-no-questions/transform.html"
-    },
-    {
-      "id": "sum-wh",
-      "type": "summary",
-      "name": "Resumen · Present Simple WH",
-      "group": "T4 · WH Questions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/gramatica/t4-wh-questions.html"
-    },
-    {
-      "id": "t4-fill",
-      "type": "grammar",
-      "name": "Fill in",
-      "group": "T4 · WH Questions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t4-wh-questions/fill.html"
-    },
-    {
-      "id": "t4-id",
-      "type": "grammar",
-      "name": "Identification",
-      "group": "T4 · WH Questions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t4-wh-questions/identify.html"
-    },
-    {
-      "id": "t4-tr",
-      "type": "grammar",
-      "name": "Transform",
-      "group": "T4 · WH Questions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/t4-wh-questions/transform.html"
-    },
-    {
-      "id": "ordenar",
-      "type": "grammar",
-      "name": "Ordena la oración",
-      "group": "🧩 Ordena la oración",
-      "location": "home",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/ordenar.html"
+      "group": "T3 · Possessive 's",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m2/practicas/possessive-s/transform.html"
     }
   ]
 }

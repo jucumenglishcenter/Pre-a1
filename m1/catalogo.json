@@ -3,10 +3,10 @@
   "emoji": "🪪",
   "level": "pre-a1",
   "topics": [
-    "Pronouns",
-    "To be (afirmativo y negativo)",
-    "To be (preguntas)",
-    "There is / There are"
+    "Subject pronouns",
+    "be: affirmative and negative",
+    "be: questions and short answers",
+    "Possessive adjectives"
   ],
   "activities": [
     {
@@ -43,123 +43,127 @@
     {
       "id": "sum-pronouns",
       "type": "summary",
-      "name": "Resumen · Pronouns",
-      "group": "T1 · Pronouns",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/t1-pronouns.html"
+      "name": "Resumen · Subject pronouns",
+      "group": "T1 · Subject pronouns",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/t1-pronouns.html",
+      "open": true
     },
     {
       "id": "t1-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T1 · Pronouns",
+      "group": "T1 · Subject pronouns",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t1-pronouns/fill.html"
     },
     {
       "id": "t1-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T1 · Pronouns",
+      "group": "T1 · Subject pronouns",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t1-pronouns/identify.html"
     },
     {
       "id": "t1-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T1 · Pronouns",
+      "group": "T1 · Subject pronouns",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t1-pronouns/transform.html"
     },
     {
       "id": "sum-tobe-afneg",
       "type": "summary",
-      "name": "Resumen · To be (afirmativo y negativo)",
-      "group": "T2 · To be (afirmativo y negativo)",
+      "name": "Resumen · be: affirmative and negative",
+      "group": "T2 · be: affirmative and negative",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/t2-to-be.html"
     },
     {
       "id": "t2-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T2 · To be (afirmativo y negativo)",
+      "group": "T2 · be: affirmative and negative",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t2-to-be/fill.html"
     },
     {
       "id": "t2-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T2 · To be (afirmativo y negativo)",
+      "group": "T2 · be: affirmative and negative",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t2-to-be/identify.html"
     },
     {
       "id": "t2-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T2 · To be (afirmativo y negativo)",
+      "group": "T2 · be: affirmative and negative",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t2-to-be/transform.html"
     },
     {
       "id": "sum-tobe-q",
       "type": "summary",
-      "name": "Resumen · To be (preguntas)",
-      "group": "T3 · To be (preguntas)",
+      "name": "Resumen · be: questions and short answers",
+      "group": "T3 · be: questions and short answers",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/t3-to-be-questions.html"
     },
     {
       "id": "t2b-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T3 · To be (preguntas)",
+      "group": "T3 · be: questions and short answers",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t3-to-be-questions/fill.html"
     },
     {
       "id": "t2b-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T3 · To be (preguntas)",
+      "group": "T3 · be: questions and short answers",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t3-to-be-questions/identify.html"
     },
     {
       "id": "t2b-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T3 · To be (preguntas)",
+      "group": "T3 · be: questions and short answers",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t3-to-be-questions/transform.html"
     },
     {
-      "id": "sum-thereisare",
+      "id": "pre-possessive-adj-sum",
       "type": "summary",
-      "name": "Resumen · There is / There are",
-      "group": "T4 · There is / There are",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/t4-there-is-are.html"
+      "name": "Resumen · Possessive adjectives",
+      "group": "T4 · Possessive adjectives",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/gramatica/possessive-adjectives.html",
+      "antes": [
+        "Place, Time & Movement|sum-possessives"
+      ]
     },
     {
-      "id": "t3-fill",
+      "id": "pre-possessive-adj-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T4 · There is / There are",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t4-there-is-are/fill.html"
+      "group": "T4 · Possessive adjectives",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/possessive-adjectives/fill.html",
+      "antes": [
+        "Place, Time & Movement|t3-fill"
+      ]
     },
     {
-      "id": "t3-id",
+      "id": "pre-possessive-adj-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T4 · There is / There are",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t4-there-is-are/identify.html"
+      "group": "T4 · Possessive adjectives",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/possessive-adjectives/identify.html",
+      "antes": [
+        "Place, Time & Movement|t3-id"
+      ]
     },
     {
-      "id": "t3-tr",
+      "id": "pre-possessive-adj-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T4 · There is / There are",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/t4-there-is-are/transform.html"
-    },
-    {
-      "id": "ordenar",
-      "type": "grammar",
-      "name": "Ordena la oración",
-      "group": "🧩 Ordena la oración",
-      "location": "home",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/ordenar.html"
+      "group": "T4 · Possessive adjectives",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m1/practicas/possessive-adjectives/transform.html",
+      "antes": [
+        "Place, Time & Movement|t3-tr"
+      ]
     }
   ]
 }

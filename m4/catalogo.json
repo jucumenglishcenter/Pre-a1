@@ -3,9 +3,9 @@
   "emoji": "🏫",
   "level": "pre-a1",
   "topics": [
-    "Prepositions (place & time)",
-    "Present Continuous (affirmative)",
-    "Present Continuous (negative & questions)"
+    "Present simple affirmative (he/she -s, has)",
+    "Present simple negative",
+    "Prepositions of time (at/on/in)"
   ],
   "activities": [
     {
@@ -40,97 +40,124 @@
       "quizOrdenar": "https://quizlet.com/pe/1190576634/prea1-escritura-ordenar-flash-cards/?funnelUUID=04f12ad0-fe3c-4355-9aea-5aa47431fd99"
     },
     {
-      "id": "sum-prep",
+      "id": "pre-ps-affirmative-sum",
       "type": "summary",
-      "name": "Resumen · Prepositions (place & time)",
-      "group": "T1 · Prepositions",
-      "open": true,
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/t1-prepositions.html"
+      "name": "Resumen · Present simple affirmative (he/she -s, has)",
+      "group": "T1 · Present simple affirmative (he/she -s, has)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/present-simple-affirmative.html",
+      "antes": [
+        "Essential Actions|sum-afirmativo"
+      ]
     },
     {
-      "id": "t1-fill",
+      "id": "pre-ps-affirmative-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T1 · Prepositions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t1-prepositions/fill.html"
+      "group": "T1 · Present simple affirmative (he/she -s, has)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-affirmative/fill.html",
+      "antes": [
+        "Essential Actions|t1-fill"
+      ]
     },
     {
-      "id": "t1-id",
+      "id": "pre-ps-affirmative-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T1 · Prepositions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t1-prepositions/identify.html"
+      "group": "T1 · Present simple affirmative (he/she -s, has)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-affirmative/identify.html",
+      "antes": [
+        "Essential Actions|t1-id"
+      ]
     },
     {
-      "id": "t1-tr",
+      "id": "pre-ps-affirmative-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T1 · Prepositions",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t1-prepositions/transform.html"
+      "group": "T1 · Present simple affirmative (he/she -s, has)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-affirmative/transform.html",
+      "antes": [
+        "Essential Actions|t1-tr"
+      ]
     },
     {
-      "id": "sum-pc-aff",
+      "id": "pre-ps-negative-sum",
       "type": "summary",
-      "name": "Resumen · Present Continuous (afirmativo)",
-      "group": "T2 · Present Continuous (afirmativo)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/t2-present-continuous-affirmative.html"
+      "name": "Resumen · Present simple negative",
+      "group": "T2 · Present simple negative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/present-simple-negative.html",
+      "antes": [
+        "Essential Actions|sum-negativo"
+      ]
     },
     {
-      "id": "t2-fill",
+      "id": "pre-ps-negative-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T2 · Present Continuous (afirmativo)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t2-present-continuous-affirmative/fill.html"
+      "group": "T2 · Present simple negative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-negative/fill.html",
+      "antes": [
+        "Essential Actions|t2-fill"
+      ]
     },
     {
-      "id": "t2-id",
+      "id": "pre-ps-negative-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T2 · Present Continuous (afirmativo)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t2-present-continuous-affirmative/identify.html"
+      "group": "T2 · Present simple negative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-negative/identify.html",
+      "antes": [
+        "Essential Actions|t2-id"
+      ]
     },
     {
-      "id": "t2-tr",
+      "id": "pre-ps-negative-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T2 · Present Continuous (afirmativo)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t2-present-continuous-affirmative/transform.html"
+      "group": "T2 · Present simple negative",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/present-simple-negative/transform.html",
+      "antes": [
+        "Essential Actions|t2-tr"
+      ]
     },
     {
-      "id": "sum-pc-neg",
+      "id": "pre-prep-time-sum",
       "type": "summary",
-      "name": "Resumen · Present Continuous (negativo y preguntas)",
-      "group": "T3 · Present Continuous (neg/preg)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/t3-present-continuous-negative.html"
+      "name": "Resumen · Prepositions of time (at/on/in)",
+      "group": "T3 · Prepositions of time (at/on/in)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/gramatica/prepositions-time.html",
+      "antes": [
+        "Home, School & Objects|sum-prep"
+      ]
     },
     {
-      "id": "t3-fill",
+      "id": "pre-prep-time-fill",
       "type": "grammar",
       "name": "Fill in",
-      "group": "T3 · Present Continuous (neg/preg)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t3-present-continuous-negative/fill.html"
+      "group": "T3 · Prepositions of time (at/on/in)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/prepositions-time/fill.html",
+      "antes": [
+        "Home, School & Objects|t1-fill"
+      ]
     },
     {
-      "id": "t3-id",
+      "id": "pre-prep-time-id",
       "type": "grammar",
       "name": "Identification",
-      "group": "T3 · Present Continuous (neg/preg)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t3-present-continuous-negative/identify.html"
+      "group": "T3 · Prepositions of time (at/on/in)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/prepositions-time/identify.html",
+      "antes": [
+        "Home, School & Objects|t1-id"
+      ]
     },
     {
-      "id": "t3-tr",
+      "id": "pre-prep-time-tr",
       "type": "grammar",
       "name": "Transform",
-      "group": "T3 · Present Continuous (neg/preg)",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/t3-present-continuous-negative/transform.html"
-    },
-    {
-      "id": "ordenar",
-      "type": "grammar",
-      "name": "Ordena la oración",
-      "group": "🧩 Ordena la oración",
-      "location": "home",
-      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/ordenar.html"
+      "group": "T3 · Prepositions of time (at/on/in)",
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m4/practicas/prepositions-time/transform.html",
+      "antes": [
+        "Home, School & Objects|t1-tr"
+      ]
     }
   ]
 }

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reto del tema · Pre-A1 · Módulo 2 · JUCUM English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- 🌳 RETO-DEL-TEMA (16-dic-2026 · Pre-A1 · Módulo 2) · Riego de «Mi bosque»: 5 preguntas tipo examen de UN tema (escucha, lectura con
+     paráfrasis, encontrar el error, construir con fichas trampa, unir oraciones escribiendo). Florece con 4/5 (80 %).
+     Uso: index.html?t=<id del Transform> (ver las claves del BANCO). La plataforma añade jucum_uid/jucum_mod/jucum_act=riego-<id>. -->
+<style>
+:root{--lp:#2EA84B;--ld:#1B5E20;--ll:#DFF5E3;--lm:#9FD3A2;--lg:linear-gradient(135deg,#43C062,#1F7A33);--tint:#F0F8F2;--text:#24302A;--soft:#66736B;--ok:#2E7D32;--okbg:#E8F5E9;--bad:#C62828;--badbg:#FDECEC;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.08)}
+[data-level="pre-a1"]{--lp:#F9A825;--ld:#8A4B00;--ll:#FFF6D0;--lm:#FFD966;--lg:linear-gradient(135deg,#F9A825,#EF7D00);--tint:#FFFAEB}
+[data-level="a1"]{--lp:#2196F3;--ld:#0D47A1;--ll:#E3F2FD;--lm:#90CAF9;--lg:linear-gradient(135deg,#1565C0,#2196F3);--tint:#F1F7FE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--tint);color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
+.mat{max-width:640px;margin:0 auto;min-height:100vh}
+.mhead{background:var(--lg);padding:14px 16px;display:flex;align-items:center;gap:11px;color:#fff;position:sticky;top:0;z-index:5}
+.mback{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);border:none;color:#fff;font-size:19px;cursor:pointer;flex:none}
+.mh-info{flex:1;min-width:0}.mh-info b{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;display:block;line-height:1.2}.mh-info span{font-size:11.5px;opacity:.92;font-weight:800}
+.mh-count{background:rgba(255,255,255,.25);padding:5px 12px;border-radius:14px;font-weight:900;font-size:13px;flex:none}
+.pbar{height:6px;background:rgba(0,0,0,.06)}.pfill{height:100%;background:var(--lp);width:0;transition:width .4s}
+.mbody{padding:16px 16px 48px;display:grid;gap:14px}
+.intro{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh);display:grid;gap:10px}
+.intro h1{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:var(--ld)}
+.intro p{margin:0;font-size:14px;font-weight:700;color:var(--soft);line-height:1.5}
+.fmts{display:grid;gap:6px;margin:2px 0}
+.fmts div{display:flex;gap:9px;align-items:center;font-weight:800;font-size:13.5px;background:var(--tint);border-radius:10px;padding:7px 10px}
+.btn{border:0;border-radius:13px;padding:13px 16px;font-family:inherit;font-weight:900;font-size:15px;color:#fff;background:var(--lg);cursor:pointer;min-height:48px;box-shadow:var(--sh)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.o{background:#fff;color:var(--ld);border:1.5px solid var(--lm)}
+.q{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh);display:grid;gap:12px}
+.qtag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.qtag .i{font-size:20px}
+.consigna{background:var(--ll);border:1px solid var(--lm);border-radius:11px;padding:10px 12px;font-size:14px;font-weight:800;color:var(--ld);line-height:1.45}
+.consigna small{display:block;font-weight:700;color:var(--soft);font-size:12px;margin-top:2px}
+.say{display:flex;gap:8px;flex-wrap:wrap}
+.say button{border:0;border-radius:12px;background:#2F7FBF;color:#fff;font-family:inherit;font-weight:900;font-size:14px;padding:11px 14px;cursor:pointer;min-height:46px}
+.say button.slow{background:#fff;color:#1E4E74;border:1.5px solid #8EC2EE}
+.txt{font-size:16px;font-weight:700;line-height:1.55;background:#FAFCF9;border-left:4px solid var(--lp);border-radius:8px;padding:10px 12px}
+.ask{font-weight:900;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid #DDE6DE;background:#fff;border-radius:12px;padding:11px 12px;font-family:inherit;font-weight:800;font-size:15px;color:var(--text);cursor:pointer;min-height:46px;line-height:1.35}
+.opt:hover{border-color:var(--lp)}
+.opt.ok{background:var(--okbg);border-color:#81C784;color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:#EF9A9A;color:var(--bad)}
+.opt:disabled{cursor:default}
+.segs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16.5px;font-weight:800;line-height:1.5}
+.seg{border:0;border-bottom:3px solid var(--lm);background:#F6FBF6;border-radius:8px 8px 2px 2px;padding:6px 9px;font-family:inherit;font-weight:800;font-size:16px;color:var(--text);cursor:pointer}
+.seg.on{background:#FFF6D6;border-bottom-color:#E0A458}
+.seg.ok{background:var(--okbg);border-bottom-color:var(--ok)}.seg.bad{background:var(--badbg);border-bottom-color:var(--bad)}
+.noerr{justify-self:start;border:1.5px dashed #B9C7BC;background:#fff;border-radius:11px;padding:9px 13px;font-family:inherit;font-weight:900;font-size:14px;color:var(--soft);cursor:pointer;min-height:44px}
+.noerr.on{border-style:solid;border-color:#E0A458;background:#FFF6D6;color:#7A4300}
+.noerr.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.noerr.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.line{min-height:52px;border:2px dashed var(--lm);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#FBFDFB}
+.line:empty::before{content:'Toca las fichas en orden';color:#A8B3AB;font-weight:700;font-size:13px;font-style:italic}
+.tiles{display:flex;flex-wrap:wrap;gap:7px}
+.tile{border:1.5px solid var(--lm);background:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:900;font-size:15.5px;color:var(--ld);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);min-height:42px}
+.tile.used{opacity:.3;pointer-events:none}
+.pair{display:grid;gap:6px}
+.pair div{background:#FAFCF9;border:1px solid #E3EBE4;border-radius:10px;padding:9px 11px;font-weight:800;font-size:15px}
+.use{justify-self:start;background:#FFF6D6;border:1px solid #EED67A;color:#7A5200;border-radius:9px;padding:5px 10px;font-weight:900;font-size:13px}
+textarea{width:100%;min-height:76px;border:1.5px solid var(--lm);border-radius:12px;padding:11px;font-family:inherit;font-weight:700;font-size:16px;color:var(--text);resize:vertical;outline:none}
+textarea:focus{border-color:var(--lp);background:#FFFDF6}
+.fb{border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;line-height:1.5}
+.fb.ok{background:var(--okbg);color:#1B5E20;border:1px solid #A5D6A7}.fb.bad{background:var(--badbg);color:#8E1B1B;border:1px solid #EF9A9A}
+.fb .ans{display:block;margin-top:5px;color:var(--text);font-weight:900}
+.fb .sc{display:block;margin-top:5px;font-weight:700;color:var(--soft);font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.end{background:#fff;border-radius:18px;padding:20px 16px;box-shadow:var(--sh);display:grid;gap:12px;text-align:center}
+.end .em{font-size:56px;line-height:1}
+.end h2{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:23px;color:var(--ld)}
+.end .big{font-family:Fredoka,sans-serif;font-size:40px;font-weight:600;color:var(--ld)}
+.end p{margin:0;font-weight:700;font-size:14.5px;color:var(--soft);line-height:1.5}
+.dots{display:flex;justify-content:center;gap:7px}.dots span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px}
+.dots .y{background:var(--ok)}.dots .n{background:#E57373}
+.err{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh);font-weight:800;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-level="pre-a1">
+<div class="mat">
+  <div class="mhead"><button class="mback" type="button" aria-label="Volver" onclick="volver()">←</button>
+    <div class="mh-info"><b id="hT">🎯 Reto del tema</b><span id="hS">Pre-A1 · Módulo 2 · Riego de Mi bosque</span></div>
+    <div class="mh-count" id="hC">0/5</div></div>
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <div class="mbody" id="app"></div>
+</div>
+<script>
+/* ───────── BANCO · 2 preguntas por formato y por tema (cada intento toma 1 de cada formato) ─────────
+   L = escucha · R = lectura (paráfrasis/verdadero) · E = encuentra el error · B = construye (con fichas trampa) · J = une las oraciones
+   En J, "(a|b)" marca variantes aceptadas y "(a|)" algo opcional. Se ignoran mayúsculas, puntuación y contracciones. */
+const BANK = {
+ 'pre-a-an-plurals-tr': { n:'T1 · a/an with singular and plural nouns',
+  L:[{say:'I have an orange and two apples in my bag.',q:'How many apples are in the bag?',o:['Two','One','Three'],a:0,why:'«an orange» = una naranja; «two apples» = dos manzanas.'},
+     {say:'There is an umbrella on the chair.',q:'What is on the chair?',o:['An umbrella','A bag','Two umbrellas'],a:0,why:'«an umbrella» = un paraguas (an antes de sonido vocal).'}],
+  R:[{txt:'In the kitchen there is a table, three chairs and an old radio.',q:'Which sentence is TRUE?',o:['There are three chairs.','There are two tables.','There is a new radio.'],a:0,why:'«three chairs» = tres sillas; «an old radio» = una radio vieja.'},
+     {txt:'My brother is an engineer. My sisters are nurses.',q:'Which sentence means the same?',o:['One brother is an engineer, and the sisters are nurses.','The sisters are engineers.','The brother is a nurse.'],a:0,why:'«an engineer» (uno) / «nurses» (varias).'}],
+  E:[{p:['She has','a egg','for breakfast.'],bad:1,fix:'She has an egg for breakfast.',why:'Antes de sonido vocal (egg) usamos «an».'},
+     {p:['I have','two','dogs and a cat.'],bad:-1,fix:'',why:'Está bien: «two dogs» (plural) y «a cat».'}],
+  B:[{cue:'Es un elefante.',t:['It','is','an','elephant.'],x:['a','elephants'],ans:['It is an elephant.'],why:'elephant empieza con sonido vocal → an.'},
+     {cue:'Tengo tres libros.',t:['I','have','three','books.'],x:['a','book'],ans:['I have three books.'],why:'Más de uno → plural «books».'}],
+  J:[{s:['I have a pen.','I have one more pen.'],use:'two',ans:['I have two pens.'],why:'Dos → plural: pens.'},
+     {s:['My father has a job.','He is an artist.'],use:'an',ans:['My father is an artist.','My father has a job (he is|he\'s) an artist.'],why:'artist empieza con vocal → an artist.'}]},
+ 'pre-this-that-tr': { n:'T2 · this/that/these/those',
+  L:[{say:'This bag is mine. That bag over there is my sister\'s.',q:'Where is the sister\'s bag?',o:['Far from the speaker','Next to the speaker','In the speaker\'s hand'],a:0,why:'«that … over there» = lejos.'},
+     {say:'Look at these shoes! They are new.',q:'What is new?',o:['The shoes near the speaker','One shoe far away','The speaker\'s bag'],a:0,why:'«these» = estos (cerca, plural).'}],
+  R:[{txt:'— Are those your keys on the table? — No, these are my keys, in my hand.',q:'Where are the speaker\'s keys?',o:['In the speaker\'s hand','On the table','In the car'],a:0,why:'«these … in my hand» = cerca.'},
+     {txt:'This is my house, and that is my school.',q:'Which sentence is TRUE?',o:['The house is near, and the school is far.','The school is near, and the house is far.','The house and the school are far.'],a:0,why:'this = cerca; that = lejos.'}],
+  E:[{p:['These','book','is very interesting.'],bad:0,fix:'This book is very interesting.',why:'Un solo libro (book, is) → «this».'},
+     {p:['Those','are','my friends over there.'],bad:-1,fix:'',why:'Está bien: varios y lejos → «those are».'}],
+  B:[{cue:'Estas son mis llaves.',t:['These','are','my','keys.'],x:['This','is'],ans:['These are my keys.'],why:'cerca + plural → these are.'},
+     {cue:'Ese perro es grande.',t:['That','dog','is','big.'],x:['Those','are'],ans:['That dog is big.'],why:'lejos + singular → that.'}],
+  J:[{s:['Look at the flowers over there.','They are beautiful.'],use:'those',ans:['Those flowers are beautiful.','Look at the flowers over there those are beautiful.'],why:'Varias y lejos → those.'},
+     {s:['I have a phone in my hand.','It is new.'],use:'this',ans:['This phone is new.','This is my new phone.','This is a new phone.'],why:'Cerca + singular → this.'}]},
+ 'pre-possessive-s-tr': { n:'T3 · Possessive \'s',
+  L:[{say:'This is Laura\'s bike. My bike is at home.',q:'Whose bike is here?',o:['Laura\'s','The speaker\'s','Laura\'s brother\'s'],a:0,why:'«Laura\'s bike» = la bicicleta de Laura.'},
+     {say:'My father\'s name is Juan, and my mother\'s name is Elena.',q:'What is the mother\'s name?',o:['Elena','Juan','Laura'],a:0,why:'«my mother\'s name» = el nombre de mi mamá.'}],
+  R:[{txt:'Pedro is Rosa\'s brother. Rosa is Pedro\'s sister. Their dog\'s name is Max.',q:'Who is Max?',o:['Their dog','Rosa\'s brother','Pedro\'s friend'],a:0,why:'«dog\'s name is Max» = el perro se llama Max.'},
+     {txt:'The teacher\'s car is red.',q:'Which sentence means the same?',o:['The car of the teacher is red.','The teacher is red.','The teacher has a blue car.'],a:0,why:'«the teacher\'s car» = el carro del profesor.'}],
+  E:[{p:['This is','the house my uncle.','It is big.'],bad:1,fix:'This is my uncle\'s house. It is big.',why:'Para decir de quién es: nombre + \'s + cosa → «my uncle\'s house».'},
+     {p:['Carmen\'s','phone','is on the table.'],bad:-1,fix:'',why:'Está bien: «Carmen\'s phone».'}],
+  B:[{cue:'Es el libro de Ana.',t:['It\'s','Ana\'s','book.'],x:['Ana','of'],ans:['It\'s Ana\'s book.'],why:'Ana\'s + cosa.'},
+     {cue:'El gato de mi hermano es negro.',t:['My','brother\'s','cat','is','black.'],x:['brother','of'],ans:['My brother\'s cat is black.'],why:'brother\'s + cat.'}],
+  J:[{s:['Lucas has a jacket.','The jacket is blue.'],use:'\'s',ans:['Lucas\'s jacket is blue.','Lucas\' jacket is blue.'],why:'Lucas\'s jacket = la chaqueta de Lucas.'},
+     {s:['My grandmother has a garden.','The garden is beautiful.'],use:'\'s',ans:['My grandmother\'s garden is beautiful.'],why:'grandmother\'s garden.'}]},
+};
+const FMT = {
+  L:{i:'🎧',n:'Escucha',c:'Escucha y elige la respuesta correcta.',e:'Listen and choose the correct answer.'},
+  R:{i:'📖',n:'Lectura',c:'Lee y elige la opción correcta.',e:'Read and choose.'},
+  E:{i:'🔍',n:'Encuentra el error',c:'Toca la parte que tiene el error. Si todo está bien, toca «No tiene error».',e:'Find the mistake.'},
+  B:{i:'🧩',n:'Construye',c:'Ordena las fichas para formar la oración. ¡Cuidado: sobran fichas trampa!',e:'Build the sentence. Some tiles are traps.'},
+  J:{i:'✍️',n:'Une las oraciones',c:'Escribe UNA sola oración que una las dos ideas. Usa la palabra indicada.',e:'Join the sentences.'},
+};
+const ORDER = ['L','R','E','B','J'], PASS = 80;
+
+/* ───────── utilidades ───────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const CONTR = [[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\b(\w+)n't\b/g,'$1 not'],[/\bi'm\b/g,'i am'],[/\b(he|she|it|that|there|what|who)'s\b/g,'$1 is'],[/\b(\w+)'re\b/g,'$1 are'],[/\b(\w+)'ll\b/g,'$1 will'],[/\b(\w+)'ve\b/g,'$1 have'],[/\b(\w+)'d\b/g,'$1 would']];
+function norm(s) {
+  s = String(s || '').toLowerCase().replace(/[’‘`´]/g, "'");
+  CONTR.forEach(([r, v]) => { s = s.replace(r, v); });
+  s = s.replace(/(\w)'s\b/g, '$1 is');   // «my father's cooking» = «my father is cooking» (y los posesivos se tratan igual en ambos lados)
+  return s.replace(/\$/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function expand(p) {   // "(a|b) c( d|)" → todas las variantes
+  const m = p.match(/\(([^()]*)\)/);
+  if (!m) return [p];
+  return m[1].split('|').flatMap(alt => expand(p.slice(0, m.index) + alt + p.slice(m.index + m[0].length)));
+}
+function accepts(list, input, strict) {
+  if (strict) { const t = x => String(x || '').replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').replace(/\s([.,?!;:])/g, '$1').trim(); const n = t(input); return list.some(a => expand(a).some(v => t(v) === n)); }
+  const n = norm(input); return list.some(a => expand(a).some(v => norm(v) === n)); }
+function firstAns(list) { return expand(list[0])[0].replace(/\s+/g, ' ').replace(/\s([.,?!])/g, '$1'); }
+let VOICE = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Natural/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+function speak(t, slow) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; if (VOICE) u.voice = VOICE; u.rate = slow ? .68 : (document.body.dataset.level === 'pre-a1' ? .8 : .9); speechSynthesis.speak(u); return true; } catch (e) { return false; } }
+function volver() { if (document.referrer) location.href = document.referrer; else if (history.length > 1) history.back(); else location.href = 'https://jucum-english-center.netlify.app/'; }
+
+/* ───────── estado ───────── */
+const tid = new URLSearchParams(location.search).get('t') || '';
+const TOP = BANK[tid];
+let QS = [], cur = 0, hits = [], answered = false;
+function pick() { QS = ORDER.map(f => ({ f, d: TOP[f][Math.floor(Math.random() * TOP[f].length)] })); cur = 0; hits = []; }
+function bar() { $('#hC').textContent = (QS.length ? Math.min(cur + 1, 5) : 0) + '/5'; $('#pf').style.width = (Math.min(cur, 5) / 5 * 100) + '%'; }
+
+function intro() {
+  $('#hT').textContent = '🎯 Reto · ' + TOP.n.replace(/^T\d+\s*·\s*/, '');
+  $('#app').innerHTML = `<div class="intro"><h1>🎯 Reto del tema · ${esc(TOP.n)}</h1>
+    <p>Riega tu arbolito con 5 preguntas como las del examen. Si aciertas <b>4 de 5</b>, ¡tu árbol florece 🌸 y el tema queda dominado!</p>
+    <div class="fmts">${ORDER.map(f => `<div><span>${FMT[f].i}</span>${FMT[f].n}</div>`).join('')}</div>
+    <p>Tómate tu tiempo: cada respuesta cuenta la primera vez que la marcas.</p>
+    <button class="btn" type="button" onclick="start()">Empezar el reto</button></div>`;
+  bar();
+}
+function start() { pick(); show(); }
+
+function show() {
+  answered = false; bar();
+  const { f, d } = QS[cur], F = FMT[f];
+  let h = `<div class="q"><div class="qtag"><span class="i">${F.i}</span>${cur + 1}/5 · ${d.c ? 'Escribe' : F.n}</div><div class="consigna">${esc(d.c || F.c)}<small>${d.c ? 'Write.' : F.e}</small></div>`;
+  if (f === 'L') {
+    h += `<div class="say"><button type="button" onclick="speak(QS[cur].d.say)">🔊 Escuchar</button><button type="button" class="slow" onclick="speak(QS[cur].d.say,true)">🐢 Más lento</button></div>
+      <div class="ask">${esc(d.q)}</div><div class="opts">${optBtns(d)}</div>`;
+  } else if (f === 'R') {
+    h += `<div class="txt">${esc(d.txt)}</div><div class="ask">${esc(d.q)}</div><div class="opts">${optBtns(d)}</div>`;
+  } else if (f === 'E') {
+    h += `<div class="segs">${d.p.map((s, i) => `<button type="button" class="seg" data-s="${i}" onclick="selSeg(${i})">${esc(s)}</button>`).join('')}</div>
+      <button type="button" class="noerr" data-s="-1" onclick="selSeg(-1)">✓ No tiene error</button>
+      <button class="btn" type="button" id="chk" disabled onclick="checkE()">Comprobar</button>`;
+  } else if (f === 'B') {
+    const tiles = shuf(d.t.concat(d.x)); QS[cur].tiles = tiles; QS[cur].line = [];
+    h += `<div class="consigna" style="background:#fff">🇪🇸 ${esc(d.cue)}</div><div class="line" id="line"></div>
+      <div class="tiles">${tiles.map((t, i) => `<button type="button" class="tile" data-t="${i}" onclick="addTile(${i})">${esc(t)}</button>`).join('')}</div>
+      <div class="row"><button class="btn o" type="button" onclick="clearLine()">↺ Borrar</button><button class="btn" type="button" id="chk" disabled onclick="checkB()">Comprobar</button></div>`;
+  } else {
+    h += `<div class="pair">${d.s.map((x, k) => `<div>${d.s.length > 1 && !d.c ? ['1️⃣', '2️⃣', '3️⃣'][k] + ' ' : ''}${esc(x)}</div>`).join('')}</div><span class="use">Usa: ${esc(d.use)}</span>
+      <textarea id="wr" placeholder="Escribe tu oración aquí…" autocomplete="off" autocapitalize="sentences" spellcheck="false" oninput="document.getElementById('chk').disabled=!this.value.trim()"></textarea>
+      <button class="btn" type="button" id="chk" disabled onclick="checkJ()">Comprobar</button>`;
+  }
+  h += `<div id="fb"></div></div>`;
+  $('#app').innerHTML = h; window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (f === 'L') setTimeout(() => speak(d.say), 350);
+}
+function optBtns(d) { const ord = shuf(d.o.map((_, i) => i)); QS[cur].ord = ord; return ord.map(i => `<button type="button" class="opt" data-o="${i}" onclick="checkO(${i})">${esc(d.o[i])}</button>`).join(''); }
+function feedback(ok, extra) {
+  if (answered) return; answered = true; hits[cur] = ok;
+  const d = QS[cur].d;
+  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✅ ¡Correcto!' : '❌ No es correcto.'} ${esc(d.why)}${extra || ''}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" onclick="next()">${cur < 4 ? 'Siguiente →' : 'Ver mi resultado'}</button></div>`;
+  document.querySelectorAll('.opt,.seg,.noerr,.tile,#chk').forEach(b => { b.disabled = true; });
+  const t = $('#wr'); if (t) t.disabled = true;
+  setTimeout(() => { const el = $('#fb'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+}
+function checkO(i) {
+  if (answered) return; const d = QS[cur].d, ok = i === d.a;
+  document.querySelectorAll('.opt').forEach(b => { const o = +b.dataset.o; if (o === d.a) b.classList.add('ok'); else if (o === i) b.classList.add('bad'); });
+  feedback(ok, QS[cur].f === 'L' ? `<span class="sc">🔊 “${esc(d.say)}”</span>` : '');
+}
+let segSel = null;
+function selSeg(i) { if (answered) return; segSel = i; document.querySelectorAll('.seg,.noerr').forEach(b => b.classList.toggle('on', +b.dataset.s === i)); $('#chk').disabled = false; }
+function checkE() {
+  const d = QS[cur].d, ok = segSel === d.bad;
+  document.querySelectorAll('.seg,.noerr').forEach(b => { const s = +b.dataset.s; b.classList.remove('on'); if (s === d.bad) b.classList.add('ok'); else if (s === segSel) b.classList.add('bad'); });
+  feedback(ok, d.bad >= 0 ? `<span class="ans">✔ ${esc(d.fix)}</span>` : ''); segSel = null;
+}
+function drawLine() { const q = QS[cur]; $('#line').innerHTML = q.line.map((ti, k) => `<button type="button" class="tile" onclick="rmTile(${k})">${esc(q.tiles[ti])}</button>`).join(''); document.querySelectorAll('.tiles .tile').forEach(b => b.classList.toggle('used', q.line.includes(+b.dataset.t))); $('#chk').disabled = !q.line.length; }
+function addTile(i) { if (answered) return; const q = QS[cur]; if (!q.line.includes(i)) q.line.push(i); drawLine(); }
+function rmTile(k) { if (answered) return; QS[cur].line.splice(k, 1); drawLine(); }
+function clearLine() { if (answered) return; QS[cur].line = []; drawLine(); }
+function checkB() { const q = QS[cur], s = q.line.map(i => q.tiles[i]).join(' '); feedback(accepts(q.d.ans, s, q.d.strict), `<span class="ans">✔ ${esc(firstAns(q.d.ans))}</span>`); }
+function checkJ() { const d = QS[cur].d, v = $('#wr').value; feedback(accepts(d.ans, v, d.strict), `<span class="ans">✔ ${esc(firstAns(d.ans))}</span>`); }
+function next() { cur++; if (cur < 5) show(); else end(); }
+
+function end() {
+  bar();
+  const n = hits.filter(Boolean).length, pct = n * 20, ok = pct >= PASS;
+  $('#app').innerHTML = `<div class="end"><div class="em">${ok ? '🌸' : '💧'}</div>
+    <h2>${ok ? '¡Tu árbol floreció!' : 'Tu arbolito necesita un poco más de agua'}</h2>
+    <div class="big">${n}/5</div>
+    <div class="dots">${hits.map((h, i) => `<span class="${h ? 'y' : 'n'}">${i + 1}</span>`).join('')}</div>
+    <p>${ok ? 'Dominaste este tema: ya cuenta en tu avance y te prepara para el examen. Vuelve a <b>🌳 Mi bosque</b> para leer la frase que ahora puedes entender.'
+            : 'Necesitas 4 de 5 para que florezca. Repasa el Resumen del tema y vuelve a intentarlo: cada intento trae preguntas distintas.'}</p>
+    <div class="row">${ok ? '' : '<button class="btn o" type="button" onclick="start()">Intentar otra vez</button>'}<button class="btn" type="button" onclick="volver()">Volver a la plataforma</button></div></div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try { window.JUCUM_OWN_PANEL = true; window.dispatchEvent(new CustomEvent('jucum:done', { detail: { score: pct, pass: PASS, finished: ok } })); } catch (e) {}
+}
+
+if (!TOP) $('#app').innerHTML = '<div class="err">😕 No encontramos este reto. Vuelve a 🌳 Mi bosque e intenta otra vez.</div>';
+else intro();
+</script>
+<script src="https://jucum-english-center.netlify.app/jucum-connect.js"></script>
+</body>
+</html>

@@ -79,9 +79,9 @@ function go(p){try{speechSynthesis.cancel()}catch(e){}
  else if(p===N()){S.cur={p,s:0,mode:'sum'};S.sumSeen=true;}
  else{S.cur={p,s:0,mode:S.RES?'result':(allSteps()?'test':'lock')};if(S.cur.mode==='test'&&!S.T)startTest();}
  closeModal();draw();scr.scrollTop=0;}
-function startQuiz(p){S.Q={p,queue:LV().stepQ[p].map((it,i)=>({it,key:i,retry:0})),first:{},cur:null,ans:false,pick:null,chips:[],sup:{}};nextQ(S.Q);S.cur.mode='quiz';draw();}
-function startTest(){S.T={queue:LV().test.map((it,i)=>({it,key:i,retry:0})),first:{},cur:null,ans:false,pick:null,chips:[],sup:{}};nextQ(S.T);}
-function nextQ(X){X.cur=X.queue.shift()||null;X.ans=false;X.pick=null;X.chips=[];X.sup={};if(X.cur&&X.cur.it.say){const tx=X.cur.it.say;setTimeout(()=>say(tx),350);}}
+function startQuiz(p){S.Q={p,queue:LV().stepQ[p].map((it,i)=>({it,key:i,retry:0})),first:{},cur:null,ans:false,pick:null,chips:[],sup:{}};mezcla(S.Q);nextQ(S.Q);S.cur.mode='quiz';draw();}
+function startTest(){S.T={queue:LV().test.map((it,i)=>({it,key:i,retry:0})),first:{},cur:null,ans:false,pick:null,chips:[],sup:{}};mezcla(S.T);nextQ(S.T);}
+function nextQ(X){X.cur=X.queue.shift()||null;if(X.cur&&X.cur.retry)otraVez(X.cur.it);X.ans=false;X.pick=null;X.chips=[];X.sup={};if(X.cur&&X.cur.it.say){const tx=X.cur.it.say;setTimeout(()=>say(tx),350);}}
 function answer(X,ok){const c=X.cur;X.ans=true;X.ok=ok;if(c.retry===0)X.first[c.key]=ok;if(!ok&&c.retry<2)X.queue.push({...c,retry:c.retry+1});draw();}
 function finishTest(){const lv=LV(),tot=lv.test.length;const ok=Object.values(S.T.first).filter(Boolean).length;const score=Math.round(100*ok/tot);
  const part=p=>{const idx=lv.test.map((it,i)=>it.part===p?i:-1).filter(i=>i>=0);return [idx.filter(i=>S.T.first[i]).length,idx.length];};
@@ -106,6 +106,16 @@ function pageHTML(){const lv=LV(),sl=lv.slides[S.cur.p][S.cur.s]();S.seen[S.cur.
   <div class="dots">${lv.slides[S.cur.p].map((_,k)=>`<i class="${k===S.cur.s?'on':''}"></i>`).join('')}</div></div>`;}
 function sumHTML(){S.sumSeen=true;return `<div class="hoja"><div class="htop"><span class="cinta">📋 ${B('Hoja resumen','Summary sheet')}</span></div><h2 class="titulo">${LV().topic}</h2>${LV().matome()}</div>`;}
 const ORD=new WeakMap();
+/* Lugar de la respuesta correcta: al azar en cada intento, nunca 3 seguidas en la misma letra y repartida entre todas. */
+const azar=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const bien=it=>it.opts.findIndex(o=>o.ok);
+function pon(it,p){const n=it.opts.length,ok=bien(it),a=azar(n).filter(k=>k!==ok);a.splice(p,0,ok);ORD.set(it,a);}
+function fichas(it){let a,t=0;do{a=azar(it.chunks.length);}while(++t<50&&a.map(k=>it.chunks[k]).join(' ').startsWith(it.ans));ORD.set(it,a);}
+function mezcla(X){const q=X.queue.map(c=>c.it).filter(it=>it.opts&&bien(it)>=0);X.queue.forEach(c=>{if(c.it.chunks)fichas(c.it);});let v,t=0,mal;
+ do{v=q.map(it=>Math.floor(Math.random()*it.opts.length));const c=[0,0,0];v.forEach(x=>c[x]++);const tres=q.every(it=>it.opts.length===3);
+  mal=v.some((x,i)=>i>1&&x===v[i-1]&&x===v[i-2])||(tres&&q.length>3&&Math.max(...c)-Math.min(...c)>2);}while(mal&&++t<400);
+ q.forEach((it,i)=>pon(it,v[i]));}
+function otraVez(it){if(it.chunks)return fichas(it);if(!it.opts||bien(it)<0||!ORD.has(it))return;const n=it.opts.length,a=ORD.get(it).indexOf(bien(it));pon(it,(a+1+Math.floor(Math.random()*(n-1)))%n);}
 function perm(it,n){if(!ORD.has(it)){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}ORD.set(it,a);}return ORD.get(it);}
 function qHTML(X,label,total){
  const lvq=LV(),en=lvq.qLang==='en'&&!X.sup.es,UI=LANG;if(en){LANG='en';QEN=true;}

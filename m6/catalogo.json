@@ -145,6 +145,51 @@
       "name": "Transform",
       "group": "T3 · can/can't (ability, Can you...?)",
       "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/practicas/can/transform.html"
+    },
+    {
+      "id": "act-escucha",
+      "type": "activity",
+      "name": "Escucha y resuelve",
+      "extra": true,
+      "hab": "E",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/actividades/escucha.html"
+    },
+    {
+      "id": "act-detectives",
+      "type": "activity",
+      "name": "Detectives de la story",
+      "extra": true,
+      "hab": "L",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/actividades/detectives.html"
+    },
+    {
+      "id": "act-caza",
+      "type": "activity",
+      "name": "Caza en el párrafo",
+      "extra": true,
+      "hab": "G",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/actividades/caza.html"
+    },
+    {
+      "id": "act-palabras",
+      "type": "activity",
+      "name": "Juega con las palabras",
+      "extra": true,
+      "hab": "V",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/actividades/palabras.html"
+    },
+    {
+      "id": "act-mensaje",
+      "type": "activity",
+      "name": "Arma el mensaje",
+      "extra": true,
+      "hab": "W",
+      "open": true,
+      "url": "https://jucumenglishcenter.github.io/Pre-a1/m6/actividades/mensaje.html"
     }
   ]
 }
